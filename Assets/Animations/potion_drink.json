@@ -1,0 +1,87 @@
+{
+ "format": "juicy-anim",
+ "version": 1,
+ "tool": "potion_drink",
+ "name": "potion_drink",
+ "length": 24,
+ "loop": false,
+ "pivot": [
+  9.5,
+  16.5
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "x": -16.8,
+   "y": 1.6,
+   "rot": 97,
+   "sx": 0.85,
+   "sy": 0.85,
+   "alpha": 1,
+   "flash": 0,
+   "ease": "outQuad"
+  },
+  {
+   "t": 11,
+   "x": 3.8,
+   "y": -5.2,
+   "rot": -39.5,
+   "sx": 0.85,
+   "sy": 0.85,
+   "alpha": 1,
+   "flash": 0,
+   "ease": "inOutQuad"
+  },
+  {
+   "t": 12,
+   "x": 3.8,
+   "y": -5.2,
+   "rot": -39.5,
+   "sx": 0.85,
+   "sy": 0.85,
+   "alpha": 1,
+   "flash": 0,
+   "ease": "inOutQuad"
+  },
+  {
+   "t": 18,
+   "x": 9.1,
+   "y": -14.8,
+   "rot": -90.5,
+   "sx": 0.9,
+   "sy": 0.9,
+   "alpha": 1,
+   "flash": 0,
+   "ease": "inOutQuad"
+  },
+  {
+   "t": 19,
+   "x": 7.38,
+   "y": -16.854,
+   "rot": -100.322,
+   "sx": 0.9,
+   "sy": 0.9,
+   "alpha": 1,
+   "flash": 0,
+   "ease": "inOutQuad"
+  },
+  {
+   "t": 24,
+   "x": 9.2,
+   "y": -24,
+   "rot": -123.5,
+   "sx": 0.95,
+   "sy": 0.95,
+   "alpha": 1,
+   "flash": 0,
+   "ease": "linear"
+  }
+ ],
+ "events": [
+  {
+   "name": "bubbles",
+   "t": 6,
+   "len": 12
+  }
+ ]
+}

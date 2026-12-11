@@ -1,0 +1,231 @@
+{
+ "format": "juicy-anim-set",
+ "version": 1,
+ "tool": "hold",
+ "variants": [
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "hold",
+   "name": "hold_sword",
+   "length": 10,
+   "loop": true,
+   "sprite": "Item_4",
+   "frame": {
+    "w": 36,
+    "h": 36,
+    "count": 1
+   },
+   "pivot": [
+    4,
+    32
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": 70,
+     "arm": 0,
+     "stretch": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "hold",
+   "name": "hold_dagger",
+   "length": 10,
+   "loop": true,
+   "sprite": "Item_3507",
+   "frame": {
+    "w": 32,
+    "h": 32,
+    "count": 1
+   },
+   "pivot": [
+    1.5,
+    27
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": 75,
+     "arm": 0,
+     "stretch": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "hold",
+   "name": "hold_tool",
+   "length": 10,
+   "loop": true,
+   "sprite": "Item_1",
+   "frame": {
+    "w": 32,
+    "h": 32,
+    "count": 1
+   },
+   "pivot": [
+    5,
+    27
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": 45,
+     "arm": 0,
+     "stretch": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "hold",
+   "name": "hold_block",
+   "length": 10,
+   "loop": true,
+   "sprite": "Item_2",
+   "frame": {
+    "w": 16,
+    "h": 16,
+    "count": 1
+   },
+   "pivot": [
+    4,
+    3
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": -3,
+     "arm": -3,
+     "stretch": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "hold",
+   "name": "hold_staff",
+   "length": 10,
+   "loop": true,
+   "sprite": "Item_739",
+   "frame": {
+    "w": 42,
+    "h": 40,
+    "count": 1
+   },
+   "pivot": [
+    17.5,
+    22.5
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": 75,
+     "arm": 6,
+     "stretch": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "hold",
+   "name": "hold_spear",
+   "length": 10,
+   "loop": true,
+   "sprite": "Item_280",
+   "frame": {
+    "w": 38,
+    "h": 38,
+    "count": 1
+   },
+   "pivot": [
+    10,
+    28
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": 75,
+     "arm": -15,
+     "stretch": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "hold",
+   "name": "hold_potion",
+   "length": 10,
+   "loop": true,
+   "sprite": "Item_28",
+   "frame": {
+    "w": 20,
+    "h": 26,
+    "count": 1
+   },
+   "pivot": [
+    2,
+    20.5
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": 90,
+     "arm": 0,
+     "stretch": 1,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "hold",
+   "name": "hold_misc",
+   "length": 10,
+   "loop": true,
+   "sprite": "Item_29",
+   "frame": {
+    "w": 22,
+    "h": 22,
+    "count": 1
+   },
+   "pivot": [
+    4,
+    14
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": 72.5,
+     "arm": -6,
+     "stretch": 1,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  }
+ ]
+}

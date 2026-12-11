@@ -1,0 +1,54 @@
+{
+ "format": "juicy-anim",
+ "version": 1,
+ "tool": "door",
+ "name": "door_open",
+ "length": 12,
+ "loop": false,
+ "sprite": "door_open_0",
+ "frame": {
+  "w": 32,
+  "h": 48,
+  "count": 1
+ },
+ "pivot": [
+  16,
+  24
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "x": -4.2,
+   "y": 0,
+   "rot": 0,
+   "sx": 0.64,
+   "sy": 1,
+   "alpha": 1,
+   "flash": 0,
+   "ease": "outCubic"
+  },
+  {
+   "t": 8,
+   "x": 0.5,
+   "y": -0.3,
+   "rot": 0,
+   "sx": 1.05,
+   "sy": 1.01,
+   "alpha": 1,
+   "flash": 0,
+   "ease": "outCubic"
+  },
+  {
+   "t": 12,
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "sx": 1,
+   "sy": 1,
+   "alpha": 1,
+   "flash": 0,
+   "ease": "outCubic"
+  }
+ ],
+ "events": []
+}

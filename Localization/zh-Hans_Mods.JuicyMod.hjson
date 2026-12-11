@@ -1,0 +1,384 @@
+Configs: {
+	JuicyConfig: {
+		DisplayName: Juicy! 设置
+
+		Headers: {
+			Enemies: 敌人
+			Interface: 界面
+			World: 世界
+			Player: 玩家
+			General: 常规
+			Camera: 镜头
+			Light: 光照
+			Items: 物品
+		}
+
+		Enabled: {
+			Label: 启用效果
+			Tooltip: 开启或关闭所有 Juicy! 效果。
+		}
+
+		Intensity: {
+			Label: 总体强度
+			Tooltip: 按比例调整所有效果的强度。
+		}
+
+		HitFlash: {
+			Label: 受击闪白
+			Tooltip: 敌人受到伤害时会短暂闪白。
+		}
+
+		HitFlashFade: {
+			Label: 闪白淡出时间
+			Tooltip: 闪白恢复到正常外观所需的秒数。
+		}
+
+		KillFlash: {
+			Label: 击杀闪红
+			Tooltip: 致命一击会让敌人在消失前闪红。
+		}
+
+		HitFreeze: {
+			Label: 受击定帧
+			Tooltip: 敌人受击时会在原地定格 1 帧。仅视觉效果。
+		}
+
+		HitStop: {
+			Label: 重击顿帧
+			Tooltip: 暴击和重击会让敌人定格 3 帧而不是 1 帧。仅视觉效果，游戏照常运行。
+		}
+
+		HitSquash: {
+			Label: 受击挤压
+			Tooltip: 敌人受击时会轻微挤压和拉伸，暴击与重击时更明显。不影响蠕虫，Boss 的幅度减半。仅视觉效果。
+		}
+
+		KnockbackTilt: {
+			Label: 击退倾斜
+			Tooltip: 被击飞的敌人在空中会略微后仰，落地后恢复端正。不影响 Boss、蠕虫和飞行敌人。仅视觉效果。
+		}
+
+		DamageNumbers: {
+			Label: 伤害数字动画
+			Tooltip: 伤害数字会弹性弹出；暴击数字更大且带抖动。
+		}
+
+		Blood: {
+			Label: 血液飞溅
+			Tooltip: 敌人受击时会流血；单次伤害占最大生命值比例越高，血量越多。史莱姆、骷髅、机械和外星生物会喷出各自颜色的液体或火花。
+		}
+
+		BloodStains: {
+			Label: 血迹残留
+			Tooltip: 血滴会在物块上留下小块污渍，过一段时间后淡出消失。
+		}
+
+		Gibs: {
+			Label: 碎块飞散
+			Tooltip: 敌人被击杀后会裂成自身贴图的碎块，翻滚、落地并逐渐消失。替代原版残骸。
+		}
+
+		GibLimit: {
+			Label: 碎块上限
+			Tooltip: 场景中最多同时保留的碎块数量。超出时最早的碎块会先淡出。
+		}
+
+		ImpactSparks: {
+			Label: 子弹撞击火花
+			Tooltip: 子弹击中物块时会迸出一小簇火花。仅视觉效果。
+		}
+
+		SoundVariety: {
+			Label: 受击音效变化
+			Tooltip: 敌人的受击与死亡音效会略微随机变调，避免连续攻击时声音单调。仅对切换后新生成的敌人生效。
+		}
+
+		SlotHover: {
+			Label: 物品栏悬停放大
+			Tooltip: 光标移到背包格子上时，格子会平滑放大。
+		}
+
+		ItemPickup: {
+			Label: 拾取与放入动画
+			Tooltip: 拿起物品到光标时会从格子弹出，放回格子时会带回弹效果。
+		}
+
+		CursorItem: {
+			Label: 光标物品物理
+			Tooltip: 光标上拿着的物品会随鼠标移动摇摆倾斜，略微滞后并在高速移动时拉伸。
+		}
+
+		HotbarFrame: {
+			Label: 平滑快捷栏选框
+			Tooltip: 快捷栏选中框会在格子间平滑滑动而非瞬间跳动。跨度超过半栏（例如 10 到 1）时仍会瞬间切换。
+		}
+
+		SlotAppear: {
+			Label: 物品栏依次弹出
+			Tooltip: 打开背包和宝箱时，格子会按行快速弹出。
+		}
+
+		TooltipFade: {
+			Label: 提示文本淡入
+			Tooltip: 物品提示会快速淡入而不是瞬间出现。仅作用于文字，不缩放。
+		}
+
+		StackPulse: {
+			Label: 堆叠数量脉冲
+			Tooltip: 物品堆叠数量变化时，数字会跳动一下。
+		}
+
+		HeartShake: {
+			Label: 生命心抖动
+			Tooltip: 受伤时生命心会抖动，回复生命时会弹跳。
+		}
+
+		TreeChop: {
+			Label: 砍树反馈
+			Tooltip: 斧头砍击会震动整棵树；树木被砍倒后会自下而上化作木屑散落。
+		}
+
+		BlockShards: {
+			Label: 物块碎片
+			Tooltip: 挖掘破坏的物块和平台会裂成取自自身纹理的小碎片（含油漆），像敌人碎块一样弹跳落地。与碎块共享上限。仅视觉效果。
+		}
+
+		TorchFlicker: {
+			Label: 火焰摇曳
+			Tooltip: 火把、蜡烛、灯、吊灯和篝火的灯光会柔和闪烁。
+		}
+
+		WaterSplash: {
+			Label: 液体飞溅
+			Tooltip: 跳入水、熔岩、蜂蜜或微光时会溅起对应液体的水花。仅视觉效果。
+		}
+
+		WeaponSwing: {
+			Label: 武器挥舞
+			Tooltip: 剑与斧会交替进行下劈和上挑（上挑时剑刃镜像）；手臂随武器摆动并带挥砍拖尾。特殊剑的粒子与剑气也会跟随剑刃。仅视觉效果，判定框保持原版。
+		}
+
+		ToolSwing: {
+			Label: 镐与锤挥舞
+			Tooltip: 镐、锤及其复合工具拥有专属挥舞动画，挖掘时交替使用两种挥动动作。仅视觉效果。
+		}
+
+		RaiseItems: {
+			Label: 高举物品动画
+			Tooltip: 使用时会举过头顶的物品（Boss 与事件召唤物、生命水晶、魔镜等）会以专属动画高举并伴随闪光。
+		}
+
+		RangedRecoil: {
+			Label: 远程武器后坐力
+			Tooltip: 枪械和弓在射击时会有后坐力，手枪、自动枪械、霰弹枪、步枪、发射器和弓各有专属动画。枪械射击时带枪口闪光和短促照明，手臂跟随武器。仅视觉效果。
+		}
+
+		Shells: {
+			Label: 抛壳效果
+			Tooltip: 枪械射击会弹出弹壳，在物块和平台上弹跳停稳后逐渐消失。霰弹枪会弹出霰弹壳。仅视觉效果。
+		}
+
+		HeldWeapon: {
+			Label: 手持远程武器
+			Tooltip: 选中的枪或弓在射击间隙也会拿在手中并指向光标（其他玩家指向正前方）。仅视觉效果。
+		}
+
+		HeldItems: {
+			Label: 手持物品展示
+			Tooltip: 选中的物品在未使用时也会显示在手中：剑、工具、物块、法杖、长矛、药水等各有握姿，手臂会随奔跑与呼吸摆动。
+		}
+
+		SpearThrust: {
+			Label: 长矛突刺
+			Tooltip: 长矛拥有自定义突刺动画、拖尾和闪光，手臂会握住矛杆。仅视觉效果，判定框保持原版。
+		}
+
+		RunCycle: {
+			Label: 奔跑律动
+			Tooltip: 奔跑时身体会随步伐轻微前倾、起伏和挤压，全速时更明显；若动画含手臂关键帧则会摆臂（后臂与前臂镜像）。仅视觉效果。
+		}
+
+		IdleBreath: {
+			Label: 站立呼吸
+			Tooltip: 静止站立时身体会有细微的呼吸起伏，手臂轻轻摆动（后臂与前臂镜像）。仅视觉效果。
+		}
+
+		TurnSquash: {
+			Label: 转身挤压
+			Tooltip: 转向时会播放一次短暂的挤压拉伸动画。仅视觉效果。
+		}
+
+		JumpSquash: {
+			Label: 跳跃挤压
+			Tooltip: 起跳时挤压、空中随垂直速度拉伸、落地时再次挤压，从高处落下时更明显。仅视觉效果。
+		}
+
+		AirTilt: {
+			Label: 空中倾斜
+			Tooltip: 跳跃、下落和飞行时角色会向移动方向轻微倾斜。坐骑、钩爪和绳索上不生效。仅视觉效果。
+		}
+
+		DashMotion: {
+			Label: 冲刺动作
+			Tooltip: 冲刺时产生倾斜、挤压和残影（分趾袜、克苏鲁护盾、耀斑盔甲以及模组冲刺）。强度随冲刺速度和距离变化。仅视觉效果。
+		}
+
+		LandingDust: {
+			Label: 落地扬尘
+			Tooltip: 重重落地时会从脚下地面激起灰尘，坠落越高尘土越多。仅视觉效果。
+		}
+
+		DamageVignette: {
+			Label: 受伤暗角
+			Tooltip: 受到伤害时屏幕边缘会泛起柔和的红色暗角，伤害越高越明显。
+		}
+
+		HeadLook: {
+			Label: 头部跟随光标
+			Tooltip: 角色头部会朝光标方向轻微偏转。其他玩家的头部会跟随其武器瞄准方向。
+		}
+
+		HealthBarTrail: {
+			Label: 血条残影
+			Tooltip: 敌人或 Boss 掉血时，血条上会留下一段白色残影再迅速缩回。Boss 血条仅支持原版样式。
+		}
+
+		BrightHealthBars: {
+			Label: 高亮血条
+			Tooltip: 敌人血条始终保持清晰明亮，不会随环境光照变暗。
+		}
+
+		GrassSway: {
+			Label: 生物拨动草丛
+			Tooltip: 步行的敌人和小动物会像玩家一样拨动草与植物。需要开启原版“物块随风摇曳”设置。
+		}
+
+		DigPitch: {
+			Label: 挖掘音效变化
+			Tooltip: 挖掘和敲碎物块的音效会略微随机变调，避免连续挖掘声音千篇一律。
+		}
+
+		SoftCamera: {
+			Label: 柔和镜头
+			Tooltip: 镜头会略微滞后于玩家，并在急停后平滑缓冲到位。不会平滑屏幕震动。
+		}
+
+		SoftCameraStrength: {
+			Label: 柔和镜头强度
+			Tooltip: 镜头滞后的程度。设为 0 将关闭该效果。
+		}
+
+		ModdedItems: {
+			Label: 为模组物品启用动画
+			Tooltip: 将手持、挥舞、瞄准和使用动画也应用到其他模组的物品上。如果某个模组武器显示异常，可关闭此项。
+		}
+
+		WorldRays: {
+			Label: 世界光照
+			Tooltip: 在地表添加林间日月光束、柔和阴影、太阳光晕和深蓝夜色。着色器来自 Starborn。若已安装 Starborn 或 Lights 模组则自动关闭。
+		}
+
+		WorldLightTuning: {
+			Label: 光照微调
+			Tooltip: 精细调节光束、雾气、泛光、暗角和时段色调。
+		}
+
+		WorldGlow: {
+			Label: 世界微光
+			Tooltip: 暴露在外的矿石、生命水晶、陨石、宝箱和部分生物群落草地会散发出对应颜色的微弱光芒，玩家周围也会带有一层淡光。
+		}
+
+		WorldGlowStrength: {
+			Label: 世界微光强度
+			Tooltip: 矿石、水晶以及玩家周围微光的亮度。
+		}
+
+		CloakMotion: {
+			Label: 披风惯性
+			Tooltip: 将披风切分为链条般摆动的条带：顶部几乎固定，底部滞后于移动并摆动更大。仅视觉效果。
+		}
+
+		ExcludedItems: {
+			Label: 排除的物品
+			Tooltip: 列在此处的物品将始终使用原版的手持、挥舞、瞄准和使用动画。
+		}
+
+		PotionDrink: {
+			Label: 饮用药水动画
+			Tooltip: 药水瓶会举到嘴边，喝完后松手掉落并逐渐消失。
+		}
+
+		DoorAnimation: {
+			Label: 开关门动画
+			Tooltip: 门在打开和关闭时会播放动画。
+		}
+
+		ChestAnimation: {
+			Label: 开关宝箱动画
+			Tooltip: 宝箱在打开和关闭时会弹跳和挤压。
+		}
+
+		BlockPlaceAnimation: {
+			Label: 放置物块动画
+			Tooltip: 放置的物块会弹性弹出到位。
+		}
+
+		FurniturePlaceAnimation: {
+			Label: 放置家具动画
+			Tooltip: 家具及其他多格物件（宝箱、人体模型、桌子、马桶等）会以底部中心为支点，使用与物块相同的放置动画弹出。
+		}
+
+		BlockHitAnimation: {
+			Label: 敲击物块动画
+			Tooltip: 物块被镐敲击时会震颤一下。
+		}
+	}
+
+	WorldLightTuning: {
+		Quality: {
+			Label: 质量
+			Tooltip: “低”会减少采样次数，适合配置较低的电脑。
+		}
+
+		RayStrength: {
+			Label: 光束强度
+			Tooltip: 日月光束的亮度与阴影的深浅。
+		}
+
+		Haze: {
+			Label: 雾气
+			Tooltip: 太阳和月亮周围柔和的大气光雾。
+		}
+
+		Bloom: {
+			Label: 泛光
+			Tooltip: 画面明亮区域周围的柔和光晕。
+		}
+
+		Vignette: {
+			Label: 暗角
+			Tooltip: 屏幕边缘的轻微压暗效果。
+		}
+
+		TimeTint: {
+			Label: 时段色调
+			Tooltip: 日出和日落偏暖色，夜晚偏冷色。
+		}
+
+		Tooltip: ""
+	}
+
+	WorldLightQuality: {
+		High: {
+			Label: 高
+			Tooltip: ""
+		}
+
+		Low: {
+			Label: 低
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}

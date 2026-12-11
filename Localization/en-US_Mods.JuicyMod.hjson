@@ -1,0 +1,384 @@
+Configs: {
+	JuicyConfig: {
+		DisplayName: Juicy! Settings
+
+		Headers: {
+			Enemies: Enemies
+			Interface: Interface
+			World: World
+			Player: Player
+			General: General
+			Camera: Camera
+			Light: Light
+			Items: Items
+		}
+
+		Enabled: {
+			Label: Enable effects
+			Tooltip: Turns every Juicy! effect on or off.
+		}
+
+		Intensity: {
+			Label: Overall intensity
+			Tooltip: Scales the strength of all effects.
+		}
+
+		HitFlash: {
+			Label: Hit flash
+			Tooltip: Enemies flash white for a moment when hit.
+		}
+
+		HitFlashFade: {
+			Label: Hit flash fade
+			Tooltip: Seconds for the flash to fade back to normal.
+		}
+
+		KillFlash: {
+			Label: Killing blow flash
+			Tooltip: The killing blow flashes the enemy red before it disappears.
+		}
+
+		HitFreeze: {
+			Label: Hit freeze
+			Tooltip: Enemies freeze in place for one tick when hit. Visual only.
+		}
+
+		HitStop: {
+			Label: Hit-stop on strong hits
+			Tooltip: Crits and heavy hits freeze the enemy for 3 frames instead of 1. Visual only, the game keeps running.
+		}
+
+		HitSquash: {
+			Label: Hit squash
+			Tooltip: Enemies squash and stretch a little when hit, harder on crits and heavy hits. Worms are not affected, bosses squash half as much. Visual only.
+		}
+
+		KnockbackTilt: {
+			Label: Knockback tilt
+			Tooltip: Enemies knocked into the air lean back a little while flying and straighten out on landing. Bosses, worms and flying enemies are not affected. Visual only.
+		}
+
+		DamageNumbers: {
+			Label: Damage number animation
+			Tooltip: Damage numbers pop in; crits get a bigger, shakier pop.
+		}
+
+		Blood: {
+			Label: Blood
+			Tooltip: Enemies bleed when hit; more blood the bigger the hit is compared to their health. Slimes, skeletons, robots and aliens bleed their own colors.
+		}
+
+		BloodStains: {
+			Label: Blood stains
+			Tooltip: Blood drops leave small stains on blocks that fade after a while.
+		}
+
+		Gibs: {
+			Label: Gibs
+			Tooltip: Killed enemies burst into pieces of their own sprite that tumble, settle and fade. Replaces vanilla gore.
+		}
+
+		GibLimit: {
+			Label: Gib limit
+			Tooltip: Maximum number of pieces lying around. Oldest pieces fade out first.
+		}
+
+		ImpactSparks: {
+			Label: Bullet impact sparks
+			Tooltip: Bullets throw a short burst of sparks when they hit blocks. Visual only.
+		}
+
+		SoundVariety: {
+			Label: Hit sound variety
+			Tooltip: Enemy hit and death sounds get a slight random pitch so repeated hits do not sound identical. Applies to enemies spawned after the change.
+		}
+
+		SlotHover: {
+			Label: Slot hover
+			Tooltip: Inventory slots grow smoothly under the cursor.
+		}
+
+		ItemPickup: {
+			Label: Item pick up and put down
+			Tooltip: Taking an item onto the cursor makes it pop out of the slot, putting it into a slot makes it land with a bounce.
+		}
+
+		CursorItem: {
+			Label: Cursor item physics
+			Tooltip: The item held on the cursor swings and tilts as the mouse moves, lags slightly behind and stretches at speed.
+		}
+
+		HotbarFrame: {
+			Label: Smooth hotbar frame
+			Tooltip: The selected hotbar frame glides between slots instead of jumping. Far jumps (more than half the hotbar, like 10 to 1) are instant.
+		}
+
+		SlotAppear: {
+			Label: Slots pop in
+			Tooltip: Inventory and chest slots pop in very quickly, row by row, when opened.
+		}
+
+		TooltipFade: {
+			Label: Tooltip fade-in
+			Tooltip: Item tooltips fade in quickly instead of appearing at once. Text only, no scaling.
+		}
+
+		StackPulse: {
+			Label: Stack count pulse
+			Tooltip: The stack number pulses when the amount changes.
+		}
+
+		HeartShake: {
+			Label: Heart shake
+			Tooltip: Life hearts shake when you are hurt and pop when you heal.
+		}
+
+		TreeChop: {
+			Label: Tree chop
+			Tooltip: Axe hits shake the whole tree; a felled tree crumbles bottom to top in bursts of wood chips.
+		}
+
+		BlockShards: {
+			Label: Block shards
+			Tooltip: Broken blocks and platforms burst into small pieces cut from the block itself (paint included), which bounce and settle like gibs. Shares the gib limit. Visual only.
+		}
+
+		TorchFlicker: {
+			Label: Flame flicker
+			Tooltip: Torches, candles, lamps, chandeliers and campfires gently flicker their light.
+		}
+
+		WaterSplash: {
+			Label: Liquid splash
+			Tooltip: Jumping into water, lava, honey or shimmer throws droplets of that liquid. Visual only.
+		}
+
+		WeaponSwing: {
+			Label: Weapon swing
+			Tooltip: Swords and axes alternate between a downward and an upward swing (the upward one with the blade mirrored); the arm follows the weapon, with a trail. Dust and slash arcs of special swords follow the blade. Visual only: hitboxes stay vanilla.
+		}
+
+		ToolSwing: {
+			Label: Pickaxe and hammer swings
+			Tooltip: Pickaxes, hammers and their hybrids swing with their own animation, alternating two swings while you dig. Visual only.
+		}
+
+		RaiseItems: {
+			Label: Raising items
+			Tooltip: Items used by holding them up (boss and event summons, life crystals, magic mirrors and the like) are raised overhead with a flash.
+		}
+
+		RangedRecoil: {
+			Label: Ranged recoil
+			Tooltip: Guns and bows kick back when firing, with its own animation for pistols, automatic guns, shotguns, rifles, launchers and bows. Guns get a muzzle flash with a short light. The arm follows the weapon. Visual only.
+		}
+
+		Shells: {
+			Label: Shell casings
+			Tooltip: Firearms eject casings that bounce and settle on blocks and platforms, then fade. Shotguns drop shotgun shells. Visual only.
+		}
+
+		HeldWeapon: {
+			Label: Weapon in hand
+			Tooltip: A selected gun or bow stays in your hand between shots, aimed at the cursor (other players aim straight ahead). Visual only.
+		}
+
+		HeldItems: {
+			Label: Held items
+			Tooltip: The selected item is shown in your hand when not in use: swords, tools, blocks, staves, spears, potions and the rest each have their own grip, and the hand sways with running and breathing.
+		}
+
+		SpearThrust: {
+			Label: Spear thrust
+			Tooltip: Spears are drawn with a custom thrust animation, a trail and a flash; the arm holds the shaft. Visual only: the hitbox stays vanilla.
+		}
+
+		RunCycle: {
+			Label: Running sway
+			Tooltip: While running the whole body gently leans, bobs and squashes in step with the legs, stronger at full speed; arms swing if the animation has arm keys (back arm mirrors the front). Visual only.
+		}
+
+		IdleBreath: {
+			Label: Idle breathing
+			Tooltip: While standing still the body barely breathes and the arms sway a little (back arm mirrors the front). Visual only.
+		}
+
+		TurnSquash: {
+			Label: Turn squash
+			Tooltip: Turning around plays a quick squash and stretch. Visual only.
+		}
+
+		JumpSquash: {
+			Label: Jump squash
+			Tooltip: Squash on takeoff, stretch in flight by vertical speed and a squash on landing, stronger after higher falls. Visual only.
+		}
+
+		AirTilt: {
+			Label: Air tilt
+			Tooltip: While jumping, falling and flying the character leans slightly toward the direction of movement. Not on mounts, hooks or ropes. Visual only.
+		}
+
+		DashMotion: {
+			Label: Dash motion
+			Tooltip: Lean, squash and afterimages on dashes (Tabi, Shield of Cthulhu, Solar armor and modded dashes). Strength depends on dash speed and distance. Visual only.
+		}
+
+		LandingDust: {
+			Label: Landing dust
+			Tooltip: A hard landing kicks up dust from the ground underneath, more for higher falls. Visual only.
+		}
+
+		DamageVignette: {
+			Label: Damage vignette
+			Tooltip: A soft red vignette flashes on the screen edges when you get hurt, stronger for bigger hits.
+		}
+
+		HeadLook: {
+			Label: Head follows cursor
+			Tooltip: Your character slightly tilts the head toward the cursor. Other players' heads follow their weapon aim.
+		}
+
+		HealthBarTrail: {
+			Label: Health bar trail
+			Tooltip: When an enemy or boss loses health, a white strip lingers where the health was and then catches up. Boss bars: vanilla style only.
+		}
+
+		BrightHealthBars: {
+			Label: Bright health bars
+			Tooltip: Enemy health bars always stay bright instead of darkening with the lighting.
+		}
+
+		GrassSway: {
+			Label: Grass pushed by creatures
+			Tooltip: Walking enemies and critters push grass and plants like the player does. Needs the vanilla "Tiles sway in wind" setting.
+		}
+
+		DigPitch: {
+			Label: Dig sound variety
+			Tooltip: Mining and breaking sounds get a slightly random pitch so repeated digging does not sound the same.
+		}
+
+		SoftCamera: {
+			Label: Soft camera
+			Tooltip: The camera trails the player a little and eases out after sharp stops. Screen shake is not smoothed.
+		}
+
+		SoftCameraStrength: {
+			Label: Soft camera strength
+			Tooltip: How far the camera trails behind. 0 turns the effect off.
+		}
+
+		ModdedItems: {
+			Label: Animate modded items
+			Tooltip: Held, swing, aim and use animations also apply to items from other mods. Turn off if a modded weapon looks wrong.
+		}
+
+		WorldRays: {
+			Label: World light
+			Tooltip: Sun and moon shafts between the trees, soft shadows, a glow round the sun, deep blue nights — on the surface. Shaders from Starborn. Off when Starborn or Lights is in the pack.
+		}
+
+		WorldLightTuning: {
+			Label: Light tuning
+			Tooltip: Fine tuning of the shafts, haze, bloom, vignette and tint.
+		}
+
+		WorldGlow: {
+			Label: World glow
+			Tooltip: Ores in the open, life crystals, meteorite, chests and some biome grasses glow faintly in their colour; a faint light round the player.
+		}
+
+		WorldGlowStrength: {
+			Label: World glow strength
+			Tooltip: How bright ores, crystals and the light round the player are.
+		}
+
+		CloakMotion: {
+			Label: Cloak inertia
+			Tooltip: The cloak is cut into bands that swing like a chain: the top barely moves, the bottom trails behind and turns more. Visual only.
+		}
+
+		ExcludedItems: {
+			Label: Excluded items
+			Tooltip: Items listed here always use vanilla held, swing, aim and use animations.
+		}
+
+		PotionDrink: {
+			Label: Potion drinking
+			Tooltip: The bottle is raised to the mouth, then dropped and fades away.
+		}
+
+		DoorAnimation: {
+			Label: Door animation
+			Tooltip: Doors play an animation when opened and closed.
+		}
+
+		ChestAnimation: {
+			Label: Chest animation
+			Tooltip: Chests bounce and squash when opened and closed.
+		}
+
+		BlockPlaceAnimation: {
+			Label: Block placing animation
+			Tooltip: Placed blocks pop into place.
+		}
+
+		FurniturePlaceAnimation: {
+			Label: Furniture place animation
+			Tooltip: Furniture and other multi-tile objects (chests, mannequins, tables, toilets) pop in with the block place animation, from their bottom centre.
+		}
+
+		BlockHitAnimation: {
+			Label: Block mining animation
+			Tooltip: Blocks shudder when hit by a pickaxe.
+		}
+	}
+
+	WorldLightTuning: {
+		Quality: {
+			Label: Quality
+			Tooltip: Low uses fewer samples, for weaker PCs.
+		}
+
+		RayStrength: {
+			Label: Ray strength
+			Tooltip: Brightness of sun and moon shafts and depth of shadows.
+		}
+
+		Haze: {
+			Label: Haze
+			Tooltip: Soft atmospheric haze around the sun and moon.
+		}
+
+		Bloom: {
+			Label: Bloom
+			Tooltip: Soft glow around bright areas.
+		}
+
+		Vignette: {
+			Label: Vignette
+			Tooltip: Subtle darkening around the screen edges.
+		}
+
+		TimeTint: {
+			Label: Time of day tint
+			Tooltip: Warm at sunrise and sunset, cool at night.
+		}
+
+		Tooltip: ""
+	}
+
+	WorldLightQuality: {
+		High: {
+			Label: High
+			Tooltip: ""
+		}
+
+		Low: {
+			Label: Low
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}

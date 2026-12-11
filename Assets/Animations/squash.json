@@ -1,0 +1,104 @@
+{
+ "format": "juicy-anim-set",
+ "version": 1,
+ "tool": "squash",
+ "variants": [
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "squash",
+   "name": "squash_hit",
+   "length": 8,
+   "loop": false,
+   "sprite": "npc_zombie",
+   "frame": {
+    "w": 38,
+    "h": 48,
+    "count": 1
+   },
+   "pivot": [
+    19.0,
+    46
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1.1,
+     "sy": 0.9,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outBack"
+    },
+    {
+     "t": 8,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outQuad"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "squash",
+   "name": "squash_strong",
+   "length": 12,
+   "loop": false,
+   "sprite": "npc_zombie",
+   "frame": {
+    "w": 38,
+    "h": 48,
+    "count": 1
+   },
+   "pivot": [
+    19.0,
+    46
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "x": 1,
+     "y": 0,
+     "rot": -6,
+     "sx": 1.22,
+     "sy": 0.8,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outQuad"
+    },
+    {
+     "t": 4,
+     "x": 0,
+     "y": 0,
+     "rot": 3,
+     "sx": 0.94,
+     "sy": 1.07,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "inOutQuad"
+    },
+    {
+     "t": 12,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outQuad"
+    }
+   ],
+   "events": []
+  }
+ ]
+}

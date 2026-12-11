@@ -1,0 +1,6 @@
+displayName = Juicy!
+author = bodywasher
+version = 1.0
+side = Client
+
+buildIgnore = .claude/*, .git/*, .vs/*, bin/*, obj/*, *.md, .gitignore, *.csproj, *.sln, *.user, Private/*, *.gitkeep, *.fx, *.fxh, icon_workshop.png, Animators/*, media/*, LICENSE

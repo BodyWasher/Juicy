@@ -1,0 +1,5 @@
+Juicy! makes Terraria feel more alive. Hits flash and squash, enemies break into pieces, swords swing with weight, doors and chests open with a little bounce, and the world gets soft light rays.
+
+It's purely visual: no new items, no balance changes, and it works on any server even if other players don't have it.
+
+Every effect can be turned off or toned down in the mod config.

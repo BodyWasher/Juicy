@@ -1,0 +1,19 @@
+{
+ "format": "juicy-physics",
+ "version": 1,
+ "tool": "cursor_item",
+ "tilt": 1.0,
+ "maxTilt": 20,
+ "stiffness": 240,
+ "damping": 17,
+ "smooth": 0.04,
+ "stretch": 0,
+ "maxStretch": 0.1,
+ "follow": 900,
+ "followDamping": 48,
+ "maxLag": 6,
+ "grab": [
+  6,
+  6
+ ]
+}

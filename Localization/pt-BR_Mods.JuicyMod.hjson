@@ -1,0 +1,384 @@
+Configs: {
+	JuicyConfig: {
+		DisplayName: Configurações do Juicy!
+
+		Headers: {
+			Enemies: Inimigos
+			Interface: Interface
+			World: Mundo
+			Player: Jogador
+			General: Geral
+			Camera: Câmera
+			Light: Iluminação
+			Items: Itens
+		}
+
+		Enabled: {
+			Label: Ativar efeitos
+			Tooltip: Liga ou desliga todos os efeitos do Juicy!
+		}
+
+		Intensity: {
+			Label: Intensidade geral
+			Tooltip: Ajusta a força de todos os efeitos.
+		}
+
+		HitFlash: {
+			Label: Clarão de acerto
+			Tooltip: Inimigos piscam em branco por um instante ao receber dano.
+		}
+
+		HitFlashFade: {
+			Label: Duração do clarão
+			Tooltip: Segundos para o clarão voltar ao normal.
+		}
+
+		KillFlash: {
+			Label: Clarão do golpe final
+			Tooltip: O golpe fatal faz o inimigo piscar em vermelho antes de desaparecer.
+		}
+
+		HitFreeze: {
+			Label: Congelamento no acerto
+			Tooltip: Inimigos congelam no lugar por um tick ao receber dano. Apenas visual.
+		}
+
+		HitStop: {
+			Label: Hit-stop em golpes fortes
+			Tooltip: Acertos críticos e golpes pesados congelam o inimigo por 3 quadros em vez de 1. Apenas visual, o jogo continua rodando.
+		}
+
+		HitSquash: {
+			Label: Compressão no acerto
+			Tooltip: Inimigos se achatam e esticam levemente ao levar dano, mais forte em críticos e golpes pesados. Não afeta vermes; chefes comprimem pela metade. Apenas visual.
+		}
+
+		KnockbackTilt: {
+			Label: Inclinação no recuo
+			Tooltip: Inimigos arremessados para o ar inclinam-se um pouco para trás enquanto voam e se endireitam ao aterrissar. Não afeta chefes, vermes e inimigos voadores. Apenas visual.
+		}
+
+		DamageNumbers: {
+			Label: Animação dos números de dano
+			Tooltip: Números de dano saltam ao aparecer; críticos surgem maiores e tremendo.
+		}
+
+		Blood: {
+			Label: Sangue
+			Tooltip: Inimigos sangram ao receber dano; quanto maior o golpe em relação à vida, mais sangue. Slimes, esqueletos, robôs e alienígenas sangram em suas próprias cores.
+		}
+
+		BloodStains: {
+			Label: Manchas de sangue
+			Tooltip: Gotas de sangue deixam pequenas manchas nos blocos que somem depois de um tempo.
+		}
+
+		Gibs: {
+			Label: Pedaços de corpos
+			Tooltip: Inimigos mortos se partem em pedaços do próprio sprite que quicam, pousam e desaparecem. Substitui os pedaços originais.
+		}
+
+		GibLimit: {
+			Label: Limite de pedaços
+			Tooltip: Número máximo de pedaços espalhados ao mesmo tempo. Os mais antigos somem primeiro.
+		}
+
+		ImpactSparks: {
+			Label: Faíscas de impacto de balas
+			Tooltip: Balas soltam uma pequena rajada de faíscas ao acertar blocos. Apenas visual.
+		}
+
+		SoundVariety: {
+			Label: Variação dos sons de acerto
+			Tooltip: Sons de acerto e morte dos inimigos variam levemente de tom para golpes seguidos não soarem iguais. Aplica-se a inimigos gerados após a mudança.
+		}
+
+		SlotHover: {
+			Label: Destaque ao passar o mouse
+			Tooltip: Os espaços do inventário aumentam suavemente sob o cursor.
+		}
+
+		ItemPickup: {
+			Label: Pegar e colocar itens
+			Tooltip: Pegar um item no cursor faz ele saltar do espaço; colocar de volta faz pousar com um quique.
+		}
+
+		CursorItem: {
+			Label: Física do item no cursor
+			Tooltip: O item segurado no cursor balança e inclina conforme o mouse se move, atrasa um pouco e estica em alta velocidade.
+		}
+
+		HotbarFrame: {
+			Label: Moldura suave da barra rápida
+			Tooltip: A moldura do espaço selecionado desliza suavemente entre os espaços em vez de pular. Saltos longos (mais da metade da barra, como 10 para 1) são instantâneos.
+		}
+
+		SlotAppear: {
+			Label: Aparição dos espaços
+			Tooltip: Os espaços do inventário e dos baús saltam rapidamente, linha por linha, ao serem abertos.
+		}
+
+		TooltipFade: {
+			Label: Surgimento suave das descrições
+			Tooltip: As descrições dos itens surgem suavemente em vez de aparecerem de uma vez. Apenas o texto, sem escala.
+		}
+
+		StackPulse: {
+			Label: Pulso do contador de pilha
+			Tooltip: O número da pilha pulsa quando a quantidade muda.
+		}
+
+		HeartShake: {
+			Label: Tremor dos corações
+			Tooltip: Os corações de vida tremem quando você leva dano e saltam quando você se cura.
+		}
+
+		TreeChop: {
+			Label: Corte de árvores
+			Tooltip: Machadadas sacodem a árvore inteira; ao cair, a árvore se desfaz de baixo para cima em rajadas de lascas de madeira.
+		}
+
+		BlockShards: {
+			Label: Fragmentos de blocos
+			Tooltip: Blocos e plataformas quebrados se partem em pedacinhos recortados da própria textura (com tinta), que quicam e pousam como pedaços de inimigos. Compartilha o limite de pedaços. Apenas visual.
+		}
+
+		TorchFlicker: {
+			Label: Tremulação de chamas
+			Tooltip: Tochas, velas, lâmpadas, candelabros e fogueiras tremulam suavemente sua luz.
+		}
+
+		WaterSplash: {
+			Label: Respingos de líquido
+			Tooltip: Pular na água, lava, mel ou cintilação espirra gotas daquele líquido. Apenas visual.
+		}
+
+		WeaponSwing: {
+			Label: Golpe de armas
+			Tooltip: Espadas e machados alternam entre golpe para baixo e para cima (o de cima com a lâmina espelhada); o braço acompanha a arma com um rastro. Partículas e arcos de espadas especiais seguem a lâmina. Apenas visual: as áreas de acerto continuam originais.
+		}
+
+		ToolSwing: {
+			Label: Golpes de picareta e martelo
+			Tooltip: Picaretas, martelos e híbridos usam animação própria, alternando dois golpes enquanto você cava. Apenas visual.
+		}
+
+		RaiseItems: {
+			Label: Erguer itens
+			Tooltip: Itens usados erguendo acima da cabeça (invocadores de chefes e eventos, cristais de vida, espelhos mágicos e semelhantes) são levantados com um clarão.
+		}
+
+		RangedRecoil: {
+			Label: Recuo de armas à distância
+			Tooltip: Armas de fogo e arcos têm recuo ao disparar, com animações próprias para pistolas, automáticas, espingardas, rifles, lançadores e arcos. Armas de fogo ganham clarão de disparo com luz breve, e o braço acompanha a arma. Apenas visual.
+		}
+
+		Shells: {
+			Label: Cápsulas de munição
+			Tooltip: Armas de fogo ejetam cápsulas que quicam, pousam em blocos e plataformas e depois somem. Espingardas soltam cartuchos próprios. Apenas visual.
+		}
+
+		HeldWeapon: {
+			Label: Arma na mão
+			Tooltip: A arma de fogo ou arco selecionado permanece na sua mão entre os disparos, mirando no cursor (outros jogadores miram para frente). Apenas visual.
+		}
+
+		HeldItems: {
+			Label: Itens segurados
+			Tooltip: O item selecionado aparece na sua mão quando não está em uso: espadas, ferramentas, blocos, cajados, lanças, poções e outros têm pegadas próprias, e a mão balança ao correr e respirar.
+		}
+
+		SpearThrust: {
+			Label: Estocada de lança
+			Tooltip: Lanças ganham animação própria de estocada, rastro e clarão; o braço segura a haste. Apenas visual: a área de acerto continua original.
+		}
+
+		RunCycle: {
+			Label: Balanço ao correr
+			Tooltip: Ao correr, o corpo inteiro inclina, balança e comprime suavemente no ritmo das pernas, mais forte na velocidade máxima; os braços balançam se a animação tiver quadros de braço (o traseiro espelha o da frente). Apenas visual.
+		}
+
+		IdleBreath: {
+			Label: Respiração parado
+			Tooltip: Enquanto parado, o corpo respira sutilmente e os braços balançam um pouco (o traseiro espelha o da frente). Apenas visual.
+		}
+
+		TurnSquash: {
+			Label: Compressão ao virar
+			Tooltip: Virar de lado reproduz um rápido efeito de comprimir e esticar. Apenas visual.
+		}
+
+		JumpSquash: {
+			Label: Compressão no pulo
+			Tooltip: Comprime ao saltar, estica no ar conforme a velocidade vertical e comprime ao pousar, mais forte após quedas altas. Apenas visual.
+		}
+
+		AirTilt: {
+			Label: Inclinação no ar
+			Tooltip: Ao pular, cair e voar, o personagem inclina-se levemente na direção do movimento. Não atua em montarias, ganchos ou cordas. Apenas visual.
+		}
+
+		DashMotion: {
+			Label: Movimento de investida
+			Tooltip: Inclinação, compressão e rastros em investidas (Tabi, Escudo de Cthulhu, Armadura Solar e investidas de mods). A força depende da velocidade e distância da investida. Apenas visual.
+		}
+
+		LandingDust: {
+			Label: Poeira ao aterrissar
+			Tooltip: Uma aterrissagem forte levanta poeira do chão abaixo, maior quanto mais alta a queda. Apenas visual.
+		}
+
+		DamageVignette: {
+			Label: Vinheta de dano
+			Tooltip: Uma vinheta vermelha suave pisca nas bordas da tela ao sofrer dano, mais forte em golpes pesados.
+		}
+
+		HeadLook: {
+			Label: Cabeça segue o cursor
+			Tooltip: Seu personagem inclina levemente a cabeça na direção do cursor. A cabeça de outros jogadores acompanha a mira de suas armas.
+		}
+
+		HealthBarTrail: {
+			Label: Rastro na barra de vida
+			Tooltip: Quando um inimigo ou chefe perde vida, uma faixa branca permanece onde a vida estava e depois alcança o valor atual. Barras de chefe: apenas estilo original.
+		}
+
+		BrightHealthBars: {
+			Label: Barras de vida brilhantes
+			Tooltip: As barras de vida dos inimigos permanecem sempre brilhantes em vez de escurecer com a iluminação.
+		}
+
+		GrassSway: {
+			Label: Grama movida por criaturas
+			Tooltip: Inimigos e criaturas que andam empurram grama e plantas como o jogador. Requer a opção original "Blocos balançam ao vento".
+		}
+
+		DigPitch: {
+			Label: Variação dos sons de escavação
+			Tooltip: Sons de minerar e quebrar blocos ganham leve variação aleatória de tom para cavar não soar repetitivo.
+		}
+
+		SoftCamera: {
+			Label: Câmera suave
+			Tooltip: A câmera acompanha o jogador com leve atraso e desacelera suavemente após paradas bruscas. Não suaviza tremores de tela.
+		}
+
+		SoftCameraStrength: {
+			Label: Força da câmera suave
+			Tooltip: O quanto a câmera atrasa atrás do jogador. 0 desativa o efeito.
+		}
+
+		ModdedItems: {
+			Label: Animar itens de mods
+			Tooltip: Animações de segurar, golpear, mirar e usar também se aplicam a itens de outros mods. Desative se alguma arma de mod parecer estranha.
+		}
+
+		WorldRays: {
+			Label: Luz do mundo
+			Tooltip: Raios de sol e lua entre as árvores, sombras suaves, brilho ao redor do sol e noites azul-escuras na superfície. Shaders de Starborn. Desativa automaticamente se Starborn ou Lights estiverem instalados.
+		}
+
+		WorldLightTuning: {
+			Label: Ajuste de iluminação
+			Tooltip: Ajuste fino dos raios, névoa, brilho, vinheta e tonalidade.
+		}
+
+		WorldGlow: {
+			Label: Brilho do mundo
+			Tooltip: Minérios expostos, cristais de vida, meteorito, baús e algumas gramas de bioma brilham suavemente em suas cores; uma luz fraca envolve o jogador.
+		}
+
+		WorldGlowStrength: {
+			Label: Força do brilho do mundo
+			Tooltip: Intensidade do brilho de minérios, cristais e da luz ao redor do jogador.
+		}
+
+		CloakMotion: {
+			Label: Inércia da capa
+			Tooltip: A capa é dividida em faixas que balançam como uma corrente: o topo mal se move, a base acompanha com atraso e gira mais. Apenas visual.
+		}
+
+		ExcludedItems: {
+			Label: Itens excluídos
+			Tooltip: Itens listados aqui sempre usam as animações originais de segurar, golpear, mirar e usar.
+		}
+
+		PotionDrink: {
+			Label: Beber poções
+			Tooltip: O frasco é levado à boca, depois solto e desaparece.
+		}
+
+		DoorAnimation: {
+			Label: Animação de portas
+			Tooltip: Portas reproduzem uma animação ao abrir e fechar.
+		}
+
+		ChestAnimation: {
+			Label: Animação de baús
+			Tooltip: Baús quicam e comprimem ao abrir e fechar.
+		}
+
+		BlockPlaceAnimation: {
+			Label: Animação de colocar blocos
+			Tooltip: Blocos colocados saltam para o lugar.
+		}
+
+		FurniturePlaceAnimation: {
+			Label: Animação de colocar móveis
+			Tooltip: Móveis e outros objetos de múltiplos blocos (baús, manequins, mesas, vasos sanitários) surgem com a animação de colocar blocos a partir da base central.
+		}
+
+		BlockHitAnimation: {
+			Label: Animação de minerar blocos
+			Tooltip: Blocos estremecem ao serem acertados por uma picareta.
+		}
+	}
+
+	WorldLightTuning: {
+		Quality: {
+			Label: Qualidade
+			Tooltip: Baixa usa menos amostras, ideal para PCs mais fracos.
+		}
+
+		RayStrength: {
+			Label: Força dos raios
+			Tooltip: Brilho dos raios de sol e lua e profundidade das sombras.
+		}
+
+		Haze: {
+			Label: Névoa
+			Tooltip: Névoa atmosférica suave ao redor do sol e da lua.
+		}
+
+		Bloom: {
+			Label: Brilho (Bloom)
+			Tooltip: Brilho suave ao redor das áreas claras.
+		}
+
+		Vignette: {
+			Label: Vinheta
+			Tooltip: Escurecimento sutil nas bordas da tela.
+		}
+
+		TimeTint: {
+			Label: Tonalidade do horário
+			Tooltip: Quente ao amanhecer e entardecer, fria à noite.
+		}
+
+		Tooltip: ""
+	}
+
+	WorldLightQuality: {
+		High: {
+			Label: Alta
+			Tooltip: ""
+		}
+
+		Low: {
+			Label: Baixa
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}

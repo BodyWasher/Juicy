@@ -1,0 +1,169 @@
+{
+ "format": "juicy-anim-set",
+ "version": 1,
+ "tool": "block_hit",
+ "variants": [
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "block_hit",
+   "name": "hit_shudder",
+   "length": 4,
+   "loop": false,
+   "sprite": "tile_1",
+   "frame": {
+    "w": 16,
+    "h": 16,
+    "count": 1
+   },
+   "pivot": [
+    8,
+    8
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "x": 0,
+     "y": 0,
+     "rot": 5,
+     "sx": 1,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outBack"
+    },
+    {
+     "t": 2,
+     "x": 0,
+     "y": 0,
+     "rot": -10.438,
+     "sx": 0.937,
+     "sy": 0.937,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outBack"
+    },
+    {
+     "t": 4,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "block_hit",
+   "name": "hit_knock",
+   "length": 5,
+   "loop": false,
+   "sprite": "tile_0",
+   "frame": {
+    "w": 16,
+    "h": 16,
+    "count": 1
+   },
+   "pivot": [
+    8,
+    8
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "x": 0.5,
+     "y": 0,
+     "rot": 9,
+     "sx": 0.95,
+     "sy": 0.95,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outElastic"
+    },
+    {
+     "t": 5,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outElastic"
+    },
+    {
+     "t": 8,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "block_hit",
+   "name": "hit_crunch",
+   "length": 6,
+   "loop": false,
+   "sprite": "tile_38",
+   "frame": {
+    "w": 16,
+    "h": 16,
+    "count": 1
+   },
+   "pivot": [
+    8,
+    8.5
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "x": 0,
+     "y": 0.5,
+     "rot": 0,
+     "sx": 1,
+     "sy": 0.85,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outBack"
+    },
+    {
+     "t": 3,
+     "x": 0,
+     "y": -0.044,
+     "rot": 0,
+     "sx": 0.85,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outBack"
+    },
+    {
+     "t": 6,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "format": "juicy-anim-set",
+ "version": 1,
+ "tool": "block_place",
+ "variants": [
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "block_place",
+   "name": "place_slap",
+   "length": 7,
+   "loop": false,
+   "sprite": "tile_0",
+   "frame": {
+    "w": 16,
+    "h": 16,
+    "count": 1
+   },
+   "pivot": [
+    8,
+    16
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 0.9,
+     "sy": 0.7,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outBack"
+    },
+    {
+     "t": 7,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "block_place",
+   "name": "place_pop",
+   "length": 8,
+   "loop": false,
+   "sprite": "tile_1",
+   "frame": {
+    "w": 16,
+    "h": 16,
+    "count": 1
+   },
+   "pivot": [
+    8,
+    8
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "x": 0,
+     "y": 0,
+     "rot": -5,
+     "sx": 0.85,
+     "sy": 0.85,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outBack"
+    },
+    {
+     "t": 8,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "block_place",
+   "name": "place_drop",
+   "length": 10,
+   "loop": false,
+   "sprite": "tile_30",
+   "frame": {
+    "w": 16,
+    "h": 16,
+    "count": 1
+   },
+   "pivot": [
+    8,
+    16
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "x": 0,
+     "y": -6,
+     "rot": 0,
+     "sx": 0.85,
+     "sy": 1.15,
+     "alpha": 0.6,
+     "flash": 0,
+     "ease": "inQuad"
+    },
+    {
+     "t": 3,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 0.8,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "outBack"
+    },
+    {
+     "t": 10,
+     "x": 0,
+     "y": 0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1,
+     "alpha": 1,
+     "flash": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": []
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{"format":"juicy-anim-set","version":1,"tool":"slot_hover","variants":[
+{"format":"juicy-anim","version":1,"tool":"slot_hover","name":"slot_enter","length":8,"loop":false,"pivot":[26,26],"keys":[
+{"t":0,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"outBack"},
+{"t":8,"x":0,"y":0,"rot":0,"sx":1.15,"sy":1.15,"alpha":1,"flash":0,"ease":"linear"}],"events":[]},
+{"format":"juicy-anim","version":1,"tool":"slot_hover","name":"slot_leave","length":6,"loop":false,"pivot":[26,26],"keys":[
+{"t":0,"x":0,"y":0,"rot":0,"sx":1.15,"sy":1.15,"alpha":1,"flash":0,"ease":"outBack"},
+{"t":6,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"linear"}],"events":[]}]}

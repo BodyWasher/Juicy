@@ -1,0 +1,39 @@
+{
+ "format": "juicy-anim",
+ "version": 1,
+ "tool": "turn",
+ "name": "turn_squash",
+ "length": 10,
+ "loop": false,
+ "sprite": "player_stand",
+ "frame": {
+  "w": 40,
+  "h": 56,
+  "count": 1
+ },
+ "pivot": [
+  20,
+  54
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "sx": 0.84,
+   "sy": 1.05,
+   "ease": "outBack"
+  },
+  {
+   "t": 10,
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "sx": 1,
+   "sy": 1,
+   "ease": "inOutQuad"
+  }
+ ],
+ "events": []
+}

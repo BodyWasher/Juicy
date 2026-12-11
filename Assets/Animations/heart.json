@@ -1,0 +1,17 @@
+{"format":"juicy-anim-set","version":1,"tool":"heart","variants":[
+{"format":"juicy-anim","version":1,"tool":"heart","name":"heart_hit","length":8,"loop":false,"pivot":[11,11],"keys":[
+{"t":0,"x":2,"y":-1,"rot":-6,"sx":1,"sy":1,"alpha":1,"flash":0.3,"ease":"linear"},
+{"t":2,"x":-2,"y":-1,"rot":5,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"linear"},
+{"t":4,"x":1,"y":-1,"rot":-10,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"linear"},
+{"t":6,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"outCubic"},
+{"t":8,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"linear"}],"events":[]},
+{"format":"juicy-anim","version":1,"tool":"heart","name":"heart_hit_big","length":14,"loop":false,"pivot":[11,11],"keys":[
+{"t":0,"x":4,"y":-2,"rot":-22,"sx":1.25,"sy":1.25,"alpha":1,"flash":0.6,"ease":"linear"},
+{"t":2,"x":-3,"y":-2,"rot":15,"sx":1.15,"sy":1.15,"alpha":1,"flash":0,"ease":"linear"},
+{"t":4,"x":2,"y":-1,"rot":-11,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"linear"},
+{"t":6,"x":-1,"y":-1,"rot":8,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"linear"},
+{"t":9,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"outCubic"},
+{"t":14,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"linear"}],"events":[]},
+{"format":"juicy-anim","version":1,"tool":"heart","name":"heart_heal","length":14,"loop":false,"pivot":[11,11],"keys":[
+{"t":0,"x":0,"y":0,"rot":0,"sx":1.35,"sy":1.35,"alpha":1,"flash":0.4,"ease":"outElastic"},
+{"t":14,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"linear"}],"events":[]}]}

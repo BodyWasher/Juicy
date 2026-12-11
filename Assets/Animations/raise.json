@@ -1,0 +1,110 @@
+{
+ "format": "juicy-anim-set",
+ "version": 1,
+ "tool": "raise",
+ "variants": [
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "raise",
+   "name": "raise_summon",
+   "length": 30,
+   "loop": false,
+   "sprite": "Item_43",
+   "frame": {
+    "w": 30,
+    "h": 20,
+    "count": 1
+   },
+   "pivot": [
+    22.5,
+    10
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": 251,
+     "arm": -13,
+     "stretch": 0,
+     "ease": "linear"
+    },
+    {
+     "t": 7,
+     "rot": 91.5,
+     "arm": -134.5,
+     "stretch": 0,
+     "ease": "outBack"
+    },
+    {
+     "t": 10,
+     "rot": 91.5,
+     "arm": -134.5,
+     "stretch": 0,
+     "ease": "outBack"
+    },
+    {
+     "t": 30,
+     "rot": 85.5,
+     "arm": -140.5,
+     "stretch": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": [
+    {
+     "name": "hit",
+     "t": 10,
+     "len": 4
+    }
+   ]
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "raise",
+   "name": "raise_item",
+   "length": 30,
+   "loop": false,
+   "sprite": "Item_29",
+   "frame": {
+    "w": 22,
+    "h": 22,
+    "count": 1
+   },
+   "pivot": [
+    11,
+    18
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": 0,
+     "arm": -10,
+     "stretch": 0,
+     "ease": "outCubic"
+    },
+    {
+     "t": 8,
+     "rot": 0,
+     "arm": -165,
+     "stretch": 0,
+     "ease": "linear"
+    },
+    {
+     "t": 30,
+     "rot": 0,
+     "arm": -165,
+     "stretch": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": [
+    {
+     "name": "hit",
+     "t": 8,
+     "len": 3
+    }
+   ]
+  }
+ ]
+}

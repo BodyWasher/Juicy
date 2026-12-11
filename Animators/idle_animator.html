@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Juicy! Idle breathing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef0f4,#12141b);--panel:light-dark(#ffffff,#1a1d27);--line:light-dark(#d6dae3,#2a2f3d);
+--ink:light-dark(#1b1e27,#e7e9f0);--mute:light-dark(#69708a,#8a91a8);--acc:#ff8a1f;--acc2:light-dark(#fff1e3,#3a2614);
+--hit:#ff4d5e;--key:#ffc23d;--field:light-dark(#f4f5f8,#11131a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Rubik,system-ui,sans-serif;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--field);border:1px solid var(--line);border-radius:9px;min-height:38px;padding:0 12px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--mute)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button.on{background:var(--acc2);border-color:var(--acc);color:var(--ink)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#1b1006;font-weight:700}
+button.ic{min-width:38px;padding:0 8px}
+button.danger{color:var(--hit)}
+input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:8px;min-height:36px;padding:4px 8px;font-size:16px;width:100%}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--acc)}
+.app{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "stage side" "time side"}
+.top{grid-area:top;display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.top h1{font-size:16px;margin:0 8px 0 2px;font-weight:700;white-space:nowrap}
+.top h1 b{color:var(--acc)}
+.tick{font:700 15px 'JetBrains Mono',monospace;padding:0 8px;white-space:nowrap}
+.tick small{color:var(--mute);font-weight:500}
+.sp{flex:1}
+.stage{grid-area:stage;position:relative;background:#0e1016;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.tools{position:absolute;left:8px;bottom:8px;right:8px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.tools button{pointer-events:auto;background:rgba(20,22,30,.82);color:#e7e9f0;border-color:#323848;backdrop-filter:blur(4px)}
+.tools button.on{background:#3a2614;border-color:var(--acc)}
+.badge{position:absolute;left:10px;top:10px;display:flex;gap:6px;pointer-events:none}
+.badge span{background:var(--hit);color:#fff;font:700 12px 'JetBrains Mono',monospace;padding:3px 8px;border-radius:20px}
+.time{grid-area:time;border-top:1px solid var(--line);background:var(--panel);position:relative;height:112px}
+.time canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.side{grid-area:side;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap}
+.pane{padding:12px;overflow:auto;flex:1;min-height:0}
+.pane h3{font-size:13px;color:var(--mute);font-weight:500;margin:14px 0 6px}
+.pane h3:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:8px;margin-bottom:6px}
+.row label{color:var(--mute);font-size:14px}
+.num{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:4px}
+.num button{padding:0;min-height:36px}
+.num input{text-align:center;font-family:'JetBrains Mono',monospace}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.btns button{flex:1 1 auto}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.card.sel{border-color:var(--hit)}
+.note{color:var(--mute);font-size:13px;margin:6px 0}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.head strong{font-size:15px}
+.pill{font:700 12px 'JetBrains Mono',monospace;background:var(--acc2);color:var(--ink);border:1px solid var(--acc);padding:2px 8px;border-radius:20px}
+textarea{min-height:120px;font:13px/1.35 'JetBrains Mono',monospace}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.show{display:flex}
+.modal div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;max-width:360px;width:100%}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.show{opacity:1}
+details{margin-top:10px}summary{cursor:pointer;color:var(--mute)}
+details ul{padding-left:18px;margin:6px 0;font-size:14px}
+@media (max-width:860px){
+body{overflow:auto}
+.app{height:auto;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 48dvh auto auto;grid-template-areas:"top" "stage" "time" "side"}
+.side{border-left:0;border-top:1px solid var(--line)}
+.top h1{width:100%;margin-bottom:2px}
+.time{height:120px}
+.tabs{position:sticky;top:0;background:var(--panel);z-index:2}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+	<header class="top">
+		<h1><b>Juicy!</b> Animator <span id="toolName" style="color:var(--mute);font-weight:500"></span></h1>
+		<select id="variant" style="width:auto;display:none" title="Variant"></select>
+		<button class="ic" id="bStart" title="To start">⏮</button>
+		<button class="ic" id="bPrev" title="Previous tick (,)">◀</button>
+		<button class="pri ic" id="bPlay" title="Play / pause (Space)">▶</button>
+		<button class="ic" id="bNext" title="Next tick (.)">▶︎|</button>
+		<span class="tick" id="tick">0 <small>/ 30</small></span>
+		<select id="speed" style="width:auto" title="Playback speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option><option value="0.1">0.1×</option></select>
+		<button class="ic" id="bLoop" title="Loop">⟳</button>
+		<span class="sp"></span>
+		<button class="ic" id="bUndo" title="Undo (Ctrl+Z)">↶</button>
+		<button class="ic" id="bRedo" title="Redo (Ctrl+Y)">↷</button>
+	</header>
+	<section class="stage" id="stageWrap">
+		<canvas id="stage"></canvas>
+		<div class="badge" id="badge"></div>
+		<div class="tools">
+			<button id="mMove" class="on" title="Transform">Transform</button>
+			<button id="mPivot" title="Move the pivot">Pivot</button>
+			<button id="tUni" title="Uniform scale">⇲ Uniform</button>
+			<button id="tSnap" title="Snap to grid and step">Snap</button>
+			<button id="tOnion" title="Ghosts of nearby keys">Onion</button>
+			<button id="tHold" title="Edit the base weapon grip (no recoil)" style="display:none">Grip</button>
+			<button id="tGame" title="Real size, surroundings and repeats like in game">In game</button>
+			<span class="sp"></span>
+			<button class="ic" id="zOut">−</button>
+			<button class="ic" id="zFit" title="Fit">▢</button>
+			<button class="ic" id="zIn">+</button>
+		</div>
+	</section>
+	<section class="time"><canvas id="time"></canvas></section>
+	<aside class="side">
+		<nav class="tabs" id="tabs">
+			<button data-tab="key" class="on">Key</button>
+			<button data-tab="ev">Events</button>
+			<button data-tab="anim">Animation</button>
+			<button data-tab="file">File</button>
+		</nav>
+		<div class="pane" id="pane"></div>
+	</aside>
+</div>
+<div class="modal" id="modal"><div><p id="mText"></p><div class="btns"><button id="mNo">Cancel</button><button class="pri" id="mYes">Yes</button></div></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fJson" accept=".json,application/json" hidden>
+<input type="file" id="fPng" accept="image/png,image/*" hidden>
+<script>
+{
+const TOOL = {
+	"id": "idle",
+	"title": "Idle breathing",
+	"defaultName": "idle",
+	"hint": "Subtle breathing while the player stands still. The animation loops, so the last key must match the first. Length is in real ticks (60 ticks = 1 second). You set the offset, tilt and squash of the whole body from the point under the feet, and Arms is the front arm angle (negative is forward); the back arm mirrors it. While Arms is 0 on every key, the arms stay vanilla. In game breathing fades in when the player stops and fades out when moving, jumping or using an item; the arms are left alone while holding an item with its own pose (torch and so on).",
+	"defaultLength": 150,
+	"variants": null,
+	"preset": [
+		{
+			"format": "juicy-anim",
+			"version": 1,
+			"tool": "idle",
+			"name": "idle_breath",
+			"length": 150,
+			"loop": true,
+			"sprite": "player_stand",
+			"frame": {
+				"w": 40,
+				"h": 56,
+				"count": 1
+			},
+			"pivot": [
+				20,
+				54
+			],
+			"keys": [
+				{
+					"t": 0,
+					"x": 0,
+					"y": 0,
+					"rot": 0,
+					"sx": 1,
+					"sy": 1,
+					"arm": 0,
+					"ease": "inOutQuad"
+				},
+				{
+					"t": 75,
+					"x": 0,
+					"y": 0,
+					"rot": 0,
+					"sx": 0.995,
+					"sy": 1.015,
+					"arm": 13,
+					"ease": "inOutQuad"
+				},
+				{
+					"t": 150,
+					"x": 0,
+					"y": 0,
+					"rot": 0,
+					"sx": 1,
+					"sy": 1,
+					"arm": 0,
+					"ease": "inOutQuad"
+				}
+			],
+			"events": []
+		}
+	],
+	"scene": {
+		"tile": "solid",
+		"anchor": "pivot",
+		"cells": [
+			[
+				-6,
+				0
+			],
+			[
+				-5,
+				0
+			],
+			[
+				-4,
+				0
+			],
+			[
+				-3,
+				0
+			],
+			[
+				-2,
+				0
+			],
+			[
+				-1,
+				0
+			],
+			[
+				0,
+				0
+			],
+			[
+				1,
+				0
+			],
+			[
+				2,
+				0
+			],
+			[
+				3,
+				0
+			],
+			[
+				4,
+				0
+			],
+			[
+				5,
+				0
+			],
+			[
+				6,
+				0
+			]
+		]
+	},
+	"tileSheet": null,
+	"repeat": null,
+	"mirrorRandom": false,
+	"eventNames": [
+		"sound",
+		"dust"
+	],
+	"props": [
+		{
+			"k": "x",
+			"l": "Offset X",
+			"d": 0,
+			"step": 1,
+			"u": "px"
+		},
+		{
+			"k": "y",
+			"l": "Offset Y",
+			"d": 0,
+			"step": 1,
+			"u": "px"
+		},
+		{
+			"k": "rot",
+			"l": "Rotation",
+			"d": 0,
+			"step": 5,
+			"u": "°"
+		},
+		{
+			"k": "sx",
+			"l": "Scale X",
+			"d": 1,
+			"step": 0.05
+		},
+		{
+			"k": "sy",
+			"l": "Scale Y",
+			"d": 1,
+			"step": 0.05
+		},
+		{
+			"k": "arm",
+			"l": "Arms",
+			"d": 0,
+			"step": 5,
+			"u": "°"
+		}
+	],
+	"cycle": false,
+	"group": null,
+	"flipOption": false,
+	"trailAlpha": 0.5,
+	"noHitFlash": false,
+	"autoFrame": false,
+	"rate": 1,
+	"scroll": 0,
+	"loopGame": true,
+	"limbs": {
+		"front": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAA4CAYAAACPKLr2AAAAwElEQVR4nO3WMQrCMBgF4NcfwVnqoCB0EBx0c+xJBBdBjyCOnsCbeJdcwqEdFKcKThV/nCqCGVr/mvctj5Qkw6MhAYiIiIiIiIjCFfkuSMbT8plxkenY5VfvPXwIjOv4NrdY73Q8SiaabpmiTu1vMPnQXFME//IPVh32m7dvQTYoME5gnMA4QdtPcfy6c1eno2b/0tWcpUPNbZGVdd7J7W+w6ny7o0kC4wTGCYyLvp04H/T0tFa50F/UREREhJ96AFzYIS/mBX6lAAAAAElFTkSuQmCC",
+		"back": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAA4CAYAAACPKLr2AAAAt0lEQVR4nO3WoQrCUBTG8bODYBYNCsINgkGb0acx+AiCzWjyIey+i9FmEMMMimmCSfFEEcXB8Mz7/8HlY+Fu8HHPNhEAAAAAAAD3Qqd3e6xv96k4lxT9gOl8aa21Q9euF7Ox5W67Sf6iwUpRNw45zlspG1RxTsU5FedUYp3iepZajvYry8apatkftiwnWWpTvj6c374P423w2fFylTzcN6jinErsfzODZu3lN/nT9JamQQAAID91B6ixHZtiUanSAAAAAElFTkSuQmCC",
+		"shoulder": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAA4CAYAAACPKLr2AAAAH0lEQVR4nO3BAQEAAACCIP+vbkhAAQAAAAAAAADAnwEjOAABEt85swAAAABJRU5ErkJggg==",
+		"frontPivot": [
+			15,
+			28
+		],
+		"frontShift": [
+			1,
+			1
+		],
+		"backPivot": [
+			26,
+			30
+		],
+		"bob": [
+			0
+		]
+	},
+	"alternate": false,
+	"armSway": 0,
+	"store": null,
+	"stayVariant": false
+};
+const SAMPLES = [{"name": "Player", "id": "player_stand", "frames": 1, "w": 40, "h": 56, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAA4CAYAAACPKLr2AAADBUlEQVR4nO2ZX0hTURzH75ZkrW02dG7+b6sIoYXsgiuSDMQSAu3BHnqRjKCHiCB7kd6C2EsE5UOMIEVI9tBDiyKlhwqKmrBhtrKMZmr+Y8rKaVQvRt9zDnguu7rrXrbjvg9++N2dTfns9zv3bEpSLrnkkt3RbfSJstW08p+hWAKvcaKqEDXLk/EFXbJ1WqOXMjx5Wp/AjLitRnYJdemOrSgqjNu466f2WFF0DU+hthvIOqVp8Q3KCnOrTHF1pSkfbHY4wUdj8+DFA2VgTZEJnP31lzOtZjJ7DcrUGEuLo4gzpEytzSyt7rGh+QQ4ufSb40TiDxigZteb7uwzKFNzzISHmgnOLdIVZs4ICzM7SNexxy+4yjmjdkM+t55Nt5rJjDeoU3tAzSQzo5zaCdpbSrPTy2Ra2T55uKSAm+arb6OSmFMcoj2hnGZm4PXMT5BNI9sfmTGWntZ6sKn3GRiOLYHXD5J9cr1kr0FZ0YPK3mIm+tsawTMPXoJ9w6SnTjc3cOtXtpBfFZ6N453pGv6+5h1E3B5USw/ttVSznrmsMahLdaHSJOvNjiM1oKuYTLdaigxk35TvPuV6cfMYZHHuKoPJhvpa1KGBF+CNRveaJo/ff67JnLifSZRpu3QWvHLrXkrrfvj8eAei36bE6MG8dF/AYjFzhhYTy2AwFAE98n5undaIb/DVmyGw7lANZyoy8hWsqizh1mmN+AanZ2NgPL7IGSwwG5Ou0xpxDU4rjHz4RM6BFWU20G4rBMcnZsCRz2OSlv1PfIOx+XjS+l1kFOy83A56b3an9QeKe5qp3udAXWq3cj3ZeNQDLsTJp75CCznd3Pb5wVwPRukU7jTlw+TucmKo49wxcK+D3Dla2r1goLsT7O1L/q1Y1vegXsrw6CXR9kG3y4neq6utRn2yiUwtS2BgkKu/jJE7yUYjnkG1fBydBAP+x/TKdvz0XrvD1VojvsGH/UFwZDAMOovJN6etDnKa8QXnwPMecsrx0f+LhN9HdZvzXuymU5xuwqIYzEVKM/8AdS4TSZpnvb8AAAAASUVORK5CYII="}];
+
+const EASES = [["linear", "Linear"], ["hold", "Hold"], ["inQuad", "Ease in"], ["outQuad", "Ease out"], ["inOutQuad", "Smooth"], ["inCubic", "Ease in strong"], ["outCubic", "Ease out strong"], ["inOutCubic", "Smooth strong"], ["outBack", "Overshoot"], ["outElastic", "Spring"], ["outBounce", "Bounce"]];
+const EASE = {
+	linear: t => t, hold: t => 0,
+	inQuad: t => t * t, outQuad: t => 1 - (1 - t) * (1 - t),
+	inOutQuad: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2,
+	inCubic: t => t * t * t, outCubic: t => 1 - Math.pow(1 - t, 3),
+	inOutCubic: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+	outBack: t => { const c = 1.70158, u = t - 1; return 1 + (c + 1) * u * u * u + c * u * u; },
+	outElastic: t => t <= 0 ? 0 : t >= 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - .75) * (2 * Math.PI / 3)) + 1,
+	outBounce: t => { const n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + .75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984375; },
+};
+const STORE = "juicy-anim:" + TOOL.id + (TOOL.store ? ":" + TOOL.store : "");
+const $ = id => document.getElementById(id);
+const framed = window.top !== window;
+const coarse = matchMedia("(pointer:coarse)").matches;
+const HR = coarse ? 16 : 9;
+
+let PJ = { cur: 0, list: [] }, D, customSrc = null, img = new Image(), imgOk = false;
+let cur = 0, playing = false, speed = 1, tab = "key", mode = "move", uni = false, snap = false, onion = false;
+let game = false, gm = { t: 0, v: 0, mirror: false }, repInterval = 0, savedView = null;
+let selEv = -1, clip = null, undoS = [], redoS = [], bg = 0;
+let view = { z: 6, px: 0, py: 0, fit: true }, tl = { tw: 14, sx: 0, fit: true };
+
+const defPose = () => Object.fromEntries(TOOL.props.map(p => [p.k, p.d]));
+function blank() {
+	const s = SAMPLES[0];
+	return { format: "juicy-anim", version: 1, tool: TOOL.id, name: TOOL.defaultName, length: TOOL.defaultLength, loop: false, sprite: { id: s.id, frames: s.frames }, pivot: null, keys: [{ t: 0, ...defPose(), ease: "outCubic" }], events: [] };
+}
+function normalize(d) {
+	const b = blank();
+	d = Object.assign(b, d || {});
+	d.keys = (d.keys || []).map(k => ({ ...defPose(), ease: "outCubic", ...k, t: Math.round(k.t || 0) }));
+	if (!d.keys.length) d.keys = b.keys;
+	d.events = (d.events || []).map(e => ({ name: e.name || "hit", t: Math.round(e.t || 0), len: Math.max(1, Math.round(e.len || 1)) }));
+	d.sprite = Object.assign({ id: SAMPLES[0].id, frames: 1 }, d.sprite || {});
+	sortKeys(d);
+	return d;
+}
+function sortKeys(d) { d.keys.sort((a, b) => a.t - b.t); }
+function save() { PJ.list[PJ.cur] = D; try { localStorage.setItem(STORE, JSON.stringify({ PJ, customSrc, bg, snap, onion, uni })); } catch (e) {} }
+function fromExport(o) { return normalize({ name: o.name, length: o.length, loop: !!o.loop, sprite: { id: o.sprite || SAMPLES[0].id, frames: (o.frame && o.frame.count) || 1 }, pivot: o.pivot, muzzle: o.muzzle, flip: !!o.flip, hold: Array.isArray(o.hold) ? o.hold.slice(0, 3) : undefined, keys: o.keys, events: o.events }); }
+const vcount = () => TOOL.variants ? TOOL.variants.length : 1;
+function presetList() { return Array.from({ length: vcount() }, (_, i) => TOOL.preset && TOOL.preset[i] ? fromExport(TOOL.preset[i]) : normalize(null)); }
+function load() {
+	PJ = { cur: 0, list: presetList() };
+	try {
+		const s = JSON.parse(localStorage.getItem(STORE));
+		if (s) {
+			if (s.PJ && s.PJ.list) { s.PJ.list.slice(0, vcount()).forEach((d, i) => PJ.list[i] = normalize(d)); PJ.cur = Math.min(s.PJ.cur || 0, vcount() - 1); }
+			else if (s.D) PJ.list[0] = normalize(s.D);
+			customSrc = s.customSrc || null; bg = s.bg || 0; snap = !!s.snap; onion = !!s.onion; uni = !!s.uni;
+		}
+	} catch (e) {}
+	D = PJ.list[PJ.cur];
+}
+function pickVariant(i) { holdMode = false; PJ.list[PJ.cur] = D; PJ.cur = i; D = PJ.list[i]; undoS = []; redoS = []; cur = 0; selEv = -1; playing = false; setSprite(false); changed(); }
+function snapshot() { undoS.push(JSON.stringify(D)); if (undoS.length > 200) undoS.shift(); redoS.length = 0; }
+function changed(rebuild = true) { save(); if (rebuild) panel(); req(); }
+function undo() { if (!undoS.length) return; redoS.push(JSON.stringify(D)); D = normalize(JSON.parse(undoS.pop())); setSprite(false); changed(); }
+function redo() { if (!redoS.length) return; undoS.push(JSON.stringify(D)); D = normalize(JSON.parse(redoS.pop())); setSprite(false); changed(); }
+
+function spriteSrc() { if (D.sprite.id === "custom") return customSrc; const s = SAMPLES.find(s => s.id === D.sprite.id); return (s || SAMPLES[0]).src; }
+function setSprite(resetPivot) {
+	imgOk = false;
+	const src = spriteSrc();
+	if (!src) return;
+	img = new Image();
+	img.onload = () => { imgOk = true; if (resetPivot || !D.pivot) D.pivot = [fw() / 2, fh() / 2]; if (view.fit && !game) fitView(); changed(); };
+	img.src = src;
+}
+const TS = () => TOOL.tileSheet ? { pitch: 18, size: 16, ...TOOL.tileSheet } : null;
+const fw = () => TOOL.tileSheet ? TS().size : imgOk ? img.width : 16;
+const fh = () => TOOL.tileSheet ? TS().size : imgOk ? Math.floor(img.height / Math.max(1, D.sprite.frames)) : 16;
+const bdImg = new Image();
+if (TOOL.backdrop) { bdImg.onload = () => { if (view.fit && !game) fitView(); req(); }; bdImg.src = TOOL.backdrop.src; }
+function drawBackdrop() { if (!TOOL.backdrop || !bdImg.complete || !bdImg.width) return; const [Ox, Oy] = origin(), z = view.z; sx.imageSmoothingEnabled = false; sx.drawImage(bdImg, Ox + TOOL.backdrop.x * z, Oy + TOOL.backdrop.y * z, bdImg.width * z, bdImg.height * z); }
+const RIG = TOOL.rig || null, ARM_LEN = [10, 8, 6, 4], AIM = !!RIG && RIG.mode === "aim";
+const prot = p => p.rot + (p.brot || 0);
+function aimArm(gx, gy) {
+	const dx = gx + 4, dy = gy + 2, d = Math.hypot(dx, dy);
+	let s = 0, best = 1e9;
+	for (let i = 0; i < 4; i++) { const e = Math.abs(Math.hypot(ARM_LEN[i], 3) - d); if (e < best) { best = e; s = i; } }
+	const arm = (Math.atan2(dy, dx) - Math.atan2(3, ARM_LEN[s])) * 180 / Math.PI - 90;
+	return { arm, stretch: s };
+}
+function rigLoad(src) { const i = new Image(); i.onload = () => req(); i.src = src; return i; }
+const rigImg = RIG ? { body: rigLoad(RIG.body), shoulder: rigLoad(RIG.shoulder), arms: RIG.arms.map(rigLoad) } : null;
+const imgReady = i => i && i.complete && i.width;
+function rigHand(arm, s) { const a = (arm + 90) * Math.PI / 180, L = ARM_LEN[s]; return [-4 + Math.cos(a) * L - 3 * Math.sin(a), -2 + Math.sin(a) * L + 3 * Math.cos(a)]; }
+let holdMode = false, aimDeg = 0;
+const HOLD0 = () => [RIG.grip[0] + 4, RIG.grip[1] + 2, 0];
+const holdOf = (d = D) => d && d.hold ? d.hold : HOLD0();
+function setHold(h) {
+	D.hold = h.map(v => Math.round(v * 10) / 10);
+	if (TOOL.group) { const g0 = Math.floor(PJ.cur / TOOL.group) * TOOL.group; for (let i = g0; i < g0 + TOOL.group && i < PJ.list.length; i++) if (i !== PJ.cur) PJ.list[i].hold = D.hold.slice(); }
+}
+const unAim = (dx, dy) => { const a = -aimDeg * Math.PI / 180; return [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)]; };
+function pz(p, d = D) {
+	if (!RIG || !p) return p;
+	if (AIM) {
+		const h = holdOf(d), bare = holdMode && !game, a = aimDeg * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
+		const lx = h[0] + (bare ? 0 : p.x || 0), ly = h[1] + (bare ? 0 : p.y || 0), x = -4 + lx * c - ly * sn, y = -2 + lx * sn + ly * c;
+		return { ...p, rot: bare ? 0 : p.rot, x, y, sx: 1, sy: 1, alpha: 1, flash: 0, brot: (RIG.baseRot || 0) + h[2] + aimDeg, ...aimArm(x, y) };
+	}
+	const st = Math.max(0, Math.min(3, Math.round(p.stretch || 0))), [x, y] = rigHand(p.arm || 0, st);
+	return { ...p, x, y, sx: 1, sy: 1, alpha: 1, flash: 0, stretch: st, flip: !!D.flip };
+}
+function rigImage(i) { const [Ox, Oy] = origin(), z = view.z; if (imgReady(i)) { sx.imageSmoothingEnabled = false; sx.drawImage(i, Ox - 20 * z, Oy - 31 * z, 40 * z, 56 * z); } }
+function drawRigArm(p) {
+	const [Ox, Oy] = origin(), z = view.z, a = rigImg.arms[p.stretch];
+	if (imgReady(a)) { sx.save(); sx.imageSmoothingEnabled = false; sx.translate(Ox - 4 * z, Oy - 2 * z); sx.rotate(p.arm * Math.PI / 180); sx.scale(z, z); sx.drawImage(a, -15, -28); sx.restore(); }
+	rigImage(rigImg.shoulder);
+}
+const mzImgs = TOOL.muzzle ? (TOOL.muzzle.srcs || [TOOL.muzzle.src]).map(rigLoad) : [];
+const muzzle = (d = D) => d.muzzle || [fw(), fh() / 2];
+function drawMuzzle(p, d, piv) {
+	const mzImg = mzImgs[((game && playing ? gm.f || 0 : PJ.cur) % mzImgs.length + mzImgs.length) % mzImgs.length];
+	if (!imgReady(mzImg)) return;
+	const m = muzzle(d), keep = D.pivot;
+	if (piv) D.pivot = piv;
+	const s = toS(m[0], m[1], p);
+	D.pivot = keep;
+	sx.save(); sx.imageSmoothingEnabled = false; sx.globalCompositeOperation = "lighter";
+	sx.translate(s[0], s[1]); sx.rotate(prot(p) * Math.PI / 180); sx.scale(view.z, view.z);
+	sx.drawImage(mzImg, 0, -mzImg.height / 2); sx.restore();
+}
+const evOn = (name, t, d = D) => d.events.some(e => e.name === name && t >= e.t && t < e.t + e.len);
+function drawSwing(p, t, d, piv, still) {
+	rigImage(rigImg.body);
+	for (let i = 6; i >= 1; i--) { const tt = t - i * .4; if (tt >= 0 && evOn("trail", tt, d)) drawSprite({ ...pz(poseAt(tt, d), d), flip: !!d.flip }, (TOOL.trailAlpha || .5) * (1 - i / 7), "#fff", piv); }
+	drawSprite(p, 1, null, piv);
+	if ((evOn("hit", t, d) && !TOOL.noHitFlash) || (!TOOL.muzzle && evOn("flash", t, d))) drawSprite(p, .75, "#fff", piv);
+	drawRigArm(p);
+	if (TOOL.muzzle && (still === undefined ? evOn("flash", t, d) : still && d.events.some(e => e.name === "flash"))) drawMuzzle(p, d, piv);
+	if (TOOL.shell) drawShell(t, d, piv);
+}
+const shImg = TOOL.shell ? { bullet: rigLoad(TOOL.shell.bullet), shotgun: rigLoad(TOOL.shell.shotgun), rifle: rigLoad(TOOL.shell.rifle) } : null;
+function drawShell(t, d, piv) {
+	if (/launcher/.test(d.name || "")) return;
+	const ev = d.events.find(e => e.name === "shell"), t0 = ev ? ev.t : 0, dt = t - t0;
+	if (dt < 0 || dt > 30) return;
+	const nm = d.name || "", im = /shotgun/.test(nm) ? shImg.shotgun : /rifle|auto/.test(nm) ? shImg.rifle : shImg.bullet;
+	if (!imgReady(im)) return;
+	const p0 = pz(poseAt(t0, d), d), m = muzzle(d), pv = piv || D.pivot, keep = D.pivot;
+	D.pivot = pv;
+	const s0 = toS(pv[0] + (m[0] - pv[0]) * .35, m[1], p0);
+	D.pivot = keep;
+	const pw = game && playing && gm.sp ? gm.sp : 1, a = prot(p0) * Math.PI / 180, vx = -Math.cos(a) * 1.5 * pw, vy = (-Math.sin(a) * 1.5 - 2.9) * pw;
+	const x = s0[0] + view.z * vx * dt, y = s0[1] + view.z * (vy * dt + .15 * dt * dt);
+	sx.save(); sx.imageSmoothingEnabled = false; sx.translate(x, y); sx.rotate(.3 * pw * dt); sx.scale(view.z, view.z);
+	sx.drawImage(im, -im.width / 2, -im.height / 2); sx.restore();
+}
+function tileFrame(u, d, l, r, v) {
+	if (u && d && l && r) return [1 + v, 1];
+	if (!u && d && l && r) return [1 + v, 0];
+	if (u && !d && l && r) return [1 + v, 2];
+	if (u && d && !l && r) return [0, v];
+	if (u && d && l && !r) return [4, v];
+	if (!u && d && !l && r) return [v * 2, 3];
+	if (!u && d && l && !r) return [1 + v * 2, 3];
+	if (u && !d && !l && r) return [v * 2, 4];
+	if (u && !d && l && !r) return [1 + v * 2, 4];
+	if (u && d && !l && !r) return [5, v];
+	if (!u && !d && l && r) return [6 + v, 4];
+	if (!u && d && !l && !r) return [6 + v, 0];
+	if (u && !d && !l && !r) return [6 + v, 3];
+	if (!u && !d && !l && r) return [9, v];
+	if (!u && !d && l && !r) return [12, v];
+	return [9 + v, 3];
+}
+function sceneSet() { const S = new Set(["0,0"]); if (TOOL.scene) for (const [x, y] of TOOL.scene.cells) S.add(x + "," + y); return S; }
+function cellFrame(x, y, v) { const S = sceneSet(), h = c => S.has(c); return tileFrame(h(x + "," + (y - 1)), h(x + "," + (y + 1)), h((x - 1) + "," + y), h((x + 1) + "," + y), v); }
+function animFrame() { const v = game && playing ? gm.fv || 0 : 0; const a = TOOL.tileSheet.anim; return a === "fixed" ? TOOL.tileSheet.frame : a === "isolated" ? [9 + v, 3] : cellFrame(0, 0, v); }
+const outlined = () => !!TOOL.tileSheet && (TOOL.tileSheet.anim === "outline" || !!TOOL.tileSheet.outline);
+function drawOutlined(p, alpha, piv) { if (outlined()) for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) drawSprite({ ...p, x: p.x + dx, y: p.y + dy }, .9 * alpha, "#000", piv); drawSprite(p, alpha, null, piv); }
+
+function poseAt(t, d = D) {
+	const o = poseRaw(t, d);
+	if (TOOL.autoFrame) { const L = Math.max(1e-6, d.length), n = Math.max(1, d.sprite ? d.sprite.frames : 1), w = ((t % L) + L) % L; o.frame = Math.min(n - 1, Math.floor(w / L * n)); }
+	return o;
+}
+function poseRaw(t, d = D) {
+	const ks = d.keys;
+	if (t <= ks[0].t) return { ...ks[0] };
+	const last = ks[ks.length - 1];
+	if (t >= last.t) return { ...last };
+	let i = 0;
+	while (i < ks.length - 1 && ks[i + 1].t <= t) i++;
+	const a = ks[i], b = ks[i + 1];
+	const e = (EASE[a.ease] || EASE.linear)((t - a.t) / (b.t - a.t));
+	const o = {};
+	for (const p of TOOL.props) o[p.k] = p.int ? (e >= 1 ? b[p.k] : a[p.k]) : a[p.k] + (b[p.k] - a[p.k]) * e;
+	return o;
+}
+const tickNow = () => Math.round(cur);
+const keyAt = t => D.keys.find(k => k.t === t);
+function ensureKey() {
+	const t = tickNow();
+	let k = keyAt(t);
+	if (!k) { const prev = [...D.keys].reverse().find(k => k.t < t); k = { ...poseAt(t), t, ease: prev ? prev.ease : "outCubic" }; D.keys.push(k); sortKeys(D); }
+	return k;
+}
+const r1 = (v, s) => Math.round(v / s) * s;
+function clean(v, p) {
+	if (p.int) v = Math.round(v); else v = Math.round(v * 1000) / 1000;
+	if (p.min != null) v = Math.max(p.min, v);
+	if (p.max != null) v = Math.min(p.max, v);
+	if (p.k === "frame") v = Math.min(v, D.sprite.frames - 1);
+	return v;
+}
+
+const sc = $("stage"), sx = sc.getContext("2d"), tc = $("time"), tx = tc.getContext("2d");
+const off = document.createElement("canvas"), ox = off.getContext("2d");
+let dpr = 1, drawQueued = false;
+function req() { if (!drawQueued) { drawQueued = true; requestAnimationFrame(frame); } }
+function resize() {
+	dpr = window.devicePixelRatio || 1;
+	for (const c of [sc, tc]) { const r = c.getBoundingClientRect(); c.width = Math.max(1, r.width * dpr); c.height = Math.max(1, r.height * dpr); }
+	if (view.fit && !game) fitView();
+	req();
+}
+new ResizeObserver(resize).observe($("stageWrap"));
+new ResizeObserver(resize).observe(tc);
+
+const W = () => sc.width / dpr, H = () => sc.height / dpr;
+const origin = () => [W() / 2 + view.px, H() / 2 + view.py];
+function fitView() {
+	const m = Math.max(fw(), fh(), RIG ? 64 : 0, TOOL.backdrop && bdImg.width ? Math.max(bdImg.width, bdImg.height) : 0) * 2.2;
+	view.z = Math.max(1, Math.floor(Math.min(W(), H() - 50) / m));
+	view.px = 0; view.py = -10; view.fit = true;
+}
+function toS(lx, ly, p) {
+	const [Ox, Oy] = origin(), a = (prot(p) + (p.flip ? 90 : 0)) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+	const dx = (lx - D.pivot[0]) * p.sx * (p.flip ? -1 : 1), dy = (ly - D.pivot[1]) * p.sy;
+	return [Ox + view.z * (p.x + dx * c - dy * s), Oy + view.z * (p.y + dx * s + dy * c)];
+}
+function rel(sxp, syp, p) {
+	const [Ox, Oy] = origin(), wx = (sxp - Ox) / view.z - p.x, wy = (syp - Oy) / view.z - p.y;
+	const a = -prot(p) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+	return [wx * c - wy * s, wx * s + wy * c];
+}
+function toL(sxp, syp, p) { const [qx, qy] = rel(sxp, syp, p); return [qx / (p.sx || 1e-4) + D.pivot[0], qy / (p.sy || 1e-4) + D.pivot[1]]; }
+
+const BGS = [["#0e1016", "#161925"], ["#5d93d6", "#9cc6f2"], ["#cfd3dc", "#e9ecf2"], ["#1a1208", "#3b2a14"]];
+const LIMB_PAD = 24;
+const limbImg = TOOL.limbs ? { front: rigLoad(TOOL.limbs.front), back: rigLoad(TOOL.limbs.back), shoulder: rigLoad(TOOL.limbs.shoulder) } : null;
+function drawLimb(im, piv, shift, a, by, P) {
+	if (!imgReady(im)) return;
+	ox.save(); ox.imageSmoothingEnabled = false; ox.translate(P + piv[0] + shift[0], P + piv[1] + shift[1] + by); ox.rotate(a); ox.drawImage(im, -piv[0], -piv[1]); ox.restore();
+}
+function drawSprite(p, alpha, tint, piv = D.pivot) {
+	if (!imgOk || !piv) return;
+	const w = fw(), h = fh(), f = Math.max(0, Math.min(D.sprite.frames - 1, Math.round(p.frame || 0))), L = TOOL.limbs, P = L ? LIMB_PAD : 0;
+	off.width = w + P * 2; off.height = h + P * 2;
+	ox.clearRect(0, 0, off.width, off.height);
+	const by = L ? (L.bob || [])[f] || 0 : 0, aa = L ? (p.arm || 0) * Math.PI / 180 : 0;
+	if (L) drawLimb(limbImg.back, L.backPivot, [0, 0], -aa, by, P);
+	if (TOOL.tileSheet) { const t = TS(), [fx, fy] = animFrame(); ox.drawImage(img, fx * t.pitch, fy * t.pitch, t.size, t.size, 0, 0, t.size, t.size); }
+	else ox.drawImage(img, 0, f * h, w, h, P, P, w, h);
+	if (L) { drawLimb(limbImg.front, L.frontPivot, L.frontShift, aa, by, P); if (imgReady(limbImg.shoulder)) ox.drawImage(limbImg.shoulder, P, P + by); }
+	const fl = tint ? 1 : p.flash;
+	if (fl > 0) { ox.globalCompositeOperation = "source-atop"; ox.fillStyle = tint ? tint : `rgba(255,255,255,${fl})`; ox.fillRect(0, 0, off.width, off.height); ox.globalCompositeOperation = "source-over"; }
+	const [Ox, Oy] = origin();
+	sx.save();
+	sx.globalAlpha = Math.max(0, Math.min(1, p.alpha)) * alpha;
+	sx.imageSmoothingEnabled = false;
+	sx.translate(Ox + p.x * view.z, Oy + p.y * view.z);
+	sx.rotate((prot(p) + (p.flip ? 90 : 0)) * Math.PI / 180);
+	if (p.flip || p.hflip) sx.scale(-1, 1);
+	sx.scale(p.sx * view.z, p.sy * view.z);
+	sx.drawImage(off, -piv[0] - P, -piv[1] - P);
+	sx.restore();
+}
+function rigRot(p) {
+	const [Ox, Oy] = origin(), from = [Ox + p.x * view.z, Oy + p.y * view.z], tip = toS(fw() * (RIG.tip ? RIG.tip[0] : 1), fh() * (RIG.tip ? RIG.tip[1] : 0), p);
+	let dx = tip[0] - from[0], dy = tip[1] - from[1], l = Math.hypot(dx, dy);
+	if (l < 1) { dx = 0; dy = -1; l = 1; }
+	return { type: "rot", s: [tip[0] + dx / l * 24, tip[1] + dy / l * 24], from: tip };
+}
+function drawRigHandles(p) {
+	const [Ox, Oy] = origin(), z = view.z, sh = [Ox - 4 * z, Oy - 2 * z], hd = [Ox + p.x * z, Oy + p.y * z], r = coarse ? 7 : 5;
+	sx.lineWidth = 1.5; sx.strokeStyle = keyAt(tickNow()) ? "#ffc23d" : "rgba(255,255,255,.75)"; sx.setLineDash([5, 4]);
+	sx.beginPath(); sx.moveTo(sh[0], sh[1]); sx.lineTo(hd[0], hd[1]); sx.stroke(); sx.setLineDash([]);
+	const rh = rigRot(p);
+	sx.beginPath(); sx.moveTo(rh.from[0], rh.from[1]); sx.lineTo(rh.s[0], rh.s[1]); sx.stroke();
+	if (TOOL.muzzle) { const m = muzzle(), ms = toS(m[0], m[1], p); sx.save(); sx.translate(ms[0], ms[1]); sx.rotate(Math.PI / 4); sx.fillStyle = "#ffd23d"; sx.strokeStyle = "#111"; sx.lineWidth = 1.5; sx.fillRect(-5, -5, 10, 10); sx.strokeRect(-5, -5, 10, 10); sx.restore(); }
+	if (mode === "move") { sx.strokeStyle = "#111"; sx.beginPath(); sx.arc(rh.s[0], rh.s[1], r + 1, 0, 7); sx.fillStyle = "#ff8a1f"; sx.fill(); sx.stroke(); }
+	sx.beginPath(); sx.arc(sh[0], sh[1], 4, 0, 7); sx.fillStyle = "#fff"; sx.fill(); sx.strokeStyle = "#111"; sx.stroke();
+	const pr = mode === "pivot" ? 11 : 7;
+	sx.strokeStyle = "#111"; sx.lineWidth = 4; sx.beginPath(); sx.arc(hd[0], hd[1], pr, 0, 7); sx.stroke();
+	sx.strokeStyle = mode === "pivot" ? "#ff8a1f" : "#4fd1ff"; sx.lineWidth = 2; sx.beginPath(); sx.arc(hd[0], hd[1], pr, 0, 7); sx.stroke();
+}
+function handles(p) {
+	if (RIG) return [rigRot(p)];
+	const w = fw(), h = fh();
+	const hs = [[0, 0, "xy"], [w, 0, "xy"], [w, h, "xy"], [0, h, "xy"], [w / 2, 0, "y"], [w, h / 2, "x"], [w / 2, h, "y"], [0, h / 2, "x"]].map(([lx, ly, ax]) => ({ type: "scale", ax, lx, ly, s: toS(lx, ly, p) }));
+	const c = toS(w / 2, h / 2, p), tm = toS(w / 2, 0, p);
+	let dx = tm[0] - c[0], dy = tm[1] - c[1], l = Math.hypot(dx, dy);
+	if (l < 1) { dx = 0; dy = -1; l = 1; }
+	hs.push({ type: "rot", s: [tm[0] + dx / l * 30, tm[1] + dy / l * 30], from: tm });
+	return hs;
+}
+const STILL = TOOL.muzzle ? 1 : 0;
+function gamePose() {
+	const A = playing ? PJ.list[gm.v] || D : D, still = playing && gm.t < STILL, t = playing ? Math.max(0, gm.t - STILL) : cur;
+	let base = poseAt(Math.min(t, A.length), A);
+	if (TOOL.armSway && playing) { const sw = TOOL.armSway * Math.sin((gm.dist || 0) * Math.PI * 2 / 26); base = { ...base, arm: (base.arm || 0) + sw, rot: (base.rot || 0) + sw }; }
+	let p = pz(still ? { ...base, x: 0, y: 0, rot: 0 } : base, A), piv = A.pivot || D.pivot;
+	if (p && RIG && !AIM) p.flip = !!A.flip;
+	if (playing && gm.mirror) { if (TOOL.alternate) p = { ...p, x: -p.x, rot: -p.rot, hflip: true }; else { p = { ...p, x: -p.x, rot: -p.rot }; piv = [fw() - piv[0], piv[1]]; } }
+	return { p, piv, A, t: Math.min(t, A.length), still };
+}
+function drawScene() {
+	const S = TOOL.scene;
+	if (!S || !D.pivot) return;
+	const [Ox, Oy] = origin(), z = view.z, piv = D.pivot;
+	sx.imageSmoothingEnabled = false;
+	if (outlined() || (TOOL.tileSheet && TOOL.tileSheet.anim === "isolated")) { sx.fillStyle = "rgba(0,0,0,.85)"; sx.fillRect(Ox - piv[0] * z, Oy - piv[1] * z, 16 * z, 16 * z); }
+	const g = S.size || 16;
+	const roll = TOOL.scroll && playing ? ((gm.dist || 0) * TOOL.scroll) % g : 0;
+	for (const [dx, dy] of S.cells) {
+		const x = S.anchor === "pivot" ? Ox + (dx * g - roll) * z : Ox + (dx * g - piv[0]) * z, y = S.anchor === "pivot" ? Oy + dy * g * z : Oy + (dy * g - piv[1]) * z;
+		if (S.tile === "sprite" && imgOk && TOOL.tileSheet) { const t = TS(), [fx, fy] = t.anim === "fixed" ? t.frame : cellFrame(dx, dy, Math.abs(dx * 7 + dy * 13) % 3); sx.drawImage(img, fx * t.pitch, fy * t.pitch, t.size, t.size, x, y, t.size * z, t.size * z); }
+		else if (S.tile === "sprite" && imgOk) sx.drawImage(img, 0, 0, fw(), fh(), x, y, fw() * z, fh() * z);
+		else { sx.fillStyle = "#585d6c"; sx.fillRect(x, y, 16 * z, 16 * z); sx.fillStyle = "#454957"; sx.fillRect(x + 2 * z, y + 2 * z, 12 * z, 12 * z); }
+	}
+}
+const gameInterval = () => TOOL.loopGame ? Math.max(1, D.length) : TOOL.cycle ? (PJ.list[gm.v] || D).length + 2 : TOOL.repeat ? Math.max(1, repInterval || TOOL.repeat) : Math.max(D.length + 30, 45);
+function toggleGame() {
+	game = !game;
+	if (game) { savedView = { ...view }; view = { z: coarse ? 1.5 : 1, px: 0, py: 0, fit: false }; }
+	else if (savedView) view = savedView;
+	playing = false; cur = tickNow(); save(); panel(); req();
+}
+function drawStage() {
+	const w = W(), h = H(), [Ox, Oy] = origin(), z = view.z;
+	sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+	const g = sx.createLinearGradient(0, 0, 0, h), B = BGS[bg];
+	g.addColorStop(0, B[1]); g.addColorStop(1, B[0]);
+	sx.fillStyle = g; sx.fillRect(0, 0, w, h);
+	const dark = bg === 0 || bg === 3;
+	if (z >= 6) {
+		sx.strokeStyle = dark ? "rgba(255,255,255,.035)" : "rgba(0,0,0,.05)"; sx.lineWidth = 1; sx.beginPath();
+		for (let x = ((Ox % z) + z) % z; x < w; x += z) { sx.moveTo(Math.round(x) + .5, 0); sx.lineTo(Math.round(x) + .5, h); }
+		for (let y = ((Oy % z) + z) % z; y < h; y += z) { sx.moveTo(0, Math.round(y) + .5); sx.lineTo(w, Math.round(y) + .5); }
+		sx.stroke();
+	}
+	if (game) { drawBackdrop(); drawScene(); if (D.pivot) { const g = gamePose(); if (RIG) drawSwing(g.p, g.t, g.A, g.piv, STILL ? g.still : undefined); else drawOutlined(g.p, 1, g.piv); } return; }
+	sx.strokeStyle = dark ? "rgba(255,255,255,.14)" : "rgba(0,0,0,.2)"; sx.beginPath();
+	sx.moveTo(Ox + .5, 0); sx.lineTo(Ox + .5, h); sx.moveTo(0, Oy + .5); sx.lineTo(w, Oy + .5); sx.stroke();
+	if (!D.pivot) return;
+	drawBackdrop();
+	const p = pz(poseAt(cur));
+	if (onion && !playing) {
+		const t = tickNow(), prev = [...D.keys].reverse().find(k => k.t < t), next = D.keys.find(k => k.t > t);
+		if (prev) drawSprite(pz(prev), .28, "rgba(80,160,255,.9)");
+		if (next) drawSprite(pz(next), .28, "rgba(255,120,60,.9)");
+	}
+	if (RIG) drawSwing(p, cur, D); else drawOutlined(p, 1);
+	if (playing) return;
+	if (RIG) { drawRigHandles(p); return; }
+	const hs = handles(p), cs = hs.slice(0, 4).map(o => o.s);
+	sx.strokeStyle = keyAt(tickNow()) ? "#ffc23d" : "rgba(255,255,255,.75)"; sx.setLineDash([5, 4]); sx.lineWidth = 1.5;
+	sx.beginPath(); cs.forEach((c, i) => i ? sx.lineTo(c[0], c[1]) : sx.moveTo(c[0], c[1])); sx.closePath(); sx.stroke(); sx.setLineDash([]);
+	const rh = hs[8];
+	sx.beginPath(); sx.moveTo(rh.from[0], rh.from[1]); sx.lineTo(rh.s[0], rh.s[1]); sx.stroke();
+	if (mode === "move") {
+		const r = coarse ? 7 : 5;
+		for (const o of hs.slice(0, 8)) { sx.fillStyle = "#fff"; sx.strokeStyle = "#111"; sx.fillRect(o.s[0] - r, o.s[1] - r, r * 2, r * 2); sx.strokeRect(o.s[0] - r, o.s[1] - r, r * 2, r * 2); }
+		sx.beginPath(); sx.arc(rh.s[0], rh.s[1], r + 1, 0, 7); sx.fillStyle = "#ff8a1f"; sx.fill(); sx.stroke();
+	}
+	const pv = [Ox + p.x * z, Oy + p.y * z], pr = mode === "pivot" ? 11 : 7;
+	sx.strokeStyle = "#111"; sx.lineWidth = 4; sx.beginPath(); sx.arc(pv[0], pv[1], pr, 0, 7); sx.stroke();
+	sx.strokeStyle = mode === "pivot" ? "#ff8a1f" : "#fff"; sx.lineWidth = 2; sx.beginPath(); sx.arc(pv[0], pv[1], pr, 0, 7);
+	sx.moveTo(pv[0] - pr - 5, pv[1]); sx.lineTo(pv[0] + pr + 5, pv[1]); sx.moveTo(pv[0], pv[1] - pr - 5); sx.lineTo(pv[0], pv[1] + pr + 5); sx.stroke();
+}
+
+const TL = { ruler: 24, keys: 64, end: () => tc.height / dpr };
+const PADL = 58;
+function fitTimeline() { const w = tc.width / dpr - PADL * 2; tl.tw = Math.max(coarse ? 12 : 8, w / Math.max(1, D.length)); tl.sx = 0; }
+const tX = t => PADL + t * tl.tw - tl.sx;
+const xT = x => (x + tl.sx - PADL) / tl.tw;
+function drawTime() {
+	if (tl.fit) fitTimeline();
+	const w = tc.width / dpr, h = TL.end();
+	const ink = css("--ink"), mute = css("--mute"), line = css("--line"), field = css("--field");
+	tx.setTransform(dpr, 0, 0, dpr, 0, 0);
+	tx.clearRect(0, 0, w, h);
+	tx.fillStyle = field; tx.fillRect(0, 0, w, TL.ruler);
+	tx.fillStyle = "rgba(0,0,0,.18)"; const ex = tX(D.length); if (ex < w) tx.fillRect(ex, 0, w - ex, h);
+	const steps = [1, 2, 5, 10, 15, 30, 60, 120]; const L = steps.find(s => s * tl.tw >= 30) || 120;
+	tx.font = "11px 'JetBrains Mono',monospace"; tx.textAlign = "center"; tx.textBaseline = "middle";
+	for (let t = Math.max(0, Math.floor(xT(0))); t <= Math.min(D.length, Math.ceil(xT(w))); t++) {
+		const x = Math.round(tX(t)) + .5, big = t % L === 0;
+		tx.strokeStyle = big ? mute : line; tx.beginPath(); tx.moveTo(x, big ? 12 : 17); tx.lineTo(x, TL.ruler); tx.stroke();
+		if (big) { tx.fillStyle = mute; tx.fillText(t, x, 7); }
+		if (tl.tw >= 6) { tx.strokeStyle = line; tx.globalAlpha = big ? .7 : .3; tx.beginPath(); tx.moveTo(x, TL.ruler); tx.lineTo(x, h); tx.stroke(); tx.globalAlpha = 1; }
+	}
+	tx.strokeStyle = line; tx.beginPath(); tx.moveTo(0, TL.ruler + .5); tx.lineTo(w, TL.ruler + .5); tx.moveTo(0, TL.keys + .5); tx.lineTo(w, TL.keys + .5); tx.stroke();
+	const px = tX(cur);
+	tx.strokeStyle = "#ff8a1f"; tx.globalAlpha = .55; tx.lineWidth = 2; tx.beginPath(); tx.moveTo(px, TL.ruler); tx.lineTo(px, h); tx.stroke(); tx.lineWidth = 1; tx.globalAlpha = 1;
+	const ky = (TL.ruler + TL.keys) / 2 + 4, kr = coarse ? 9 : 7;
+	tx.strokeStyle = "#ffc23d"; tx.globalAlpha = .5; tx.lineWidth = 2; tx.beginPath();
+	D.keys.forEach((k, i) => { const x = tX(k.t); i ? tx.lineTo(x, ky) : tx.moveTo(x, ky); }); tx.stroke(); tx.globalAlpha = 1; tx.lineWidth = 1;
+	for (const k of D.keys) {
+		const x = tX(k.t), sel = k.t === tickNow();
+		tx.beginPath(); tx.moveTo(x, ky - kr); tx.lineTo(x + kr, ky); tx.lineTo(x, ky + kr); tx.lineTo(x - kr, ky); tx.closePath();
+		tx.fillStyle = sel ? "#ff8a1f" : "#ffc23d"; tx.fill(); tx.strokeStyle = sel ? ink : "rgba(0,0,0,.5)"; tx.lineWidth = sel ? 2 : 1; tx.stroke(); tx.lineWidth = 1;
+	}
+	const ey = TL.keys + 10, eh = h - TL.keys - 18;
+	D.events.forEach((e, i) => {
+		const x0 = tX(e.t), x1 = tX(e.t + e.len);
+		tx.fillStyle = "rgba(255,77,94,.78)"; rr(x0, ey + 6, Math.max(4, x1 - x0), eh - 6, 6); tx.fill();
+		if (i === selEv) { tx.strokeStyle = ink; tx.lineWidth = 2; tx.stroke(); tx.lineWidth = 1; }
+		tx.fillStyle = "#fff"; tx.font = "700 11px 'JetBrains Mono',monospace"; tx.textBaseline = "middle";
+		tx.save(); tx.beginPath(); tx.rect(x0, ey, Math.max(4, x1 - x0), eh); tx.clip(); tx.fillText(`${e.name} ${e.len}t`, x0 + 6, ey + 3 + eh / 2); tx.restore();
+	});
+	tx.strokeStyle = "#ff8a1f"; tx.lineWidth = 2; tx.beginPath(); tx.moveTo(px, 0); tx.lineTo(px, TL.ruler); tx.stroke(); tx.lineWidth = 1;
+	tx.fillStyle = field; tx.fillRect(0, TL.ruler + 1, PADL - 14, h - TL.ruler - 1);
+	tx.textAlign = "left"; tx.fillStyle = mute; tx.font = "10px Rubik,sans-serif"; tx.textBaseline = "middle";
+	tx.fillText("keys", 6, (TL.ruler + TL.keys) / 2 + 4); tx.fillText("events", 6, TL.keys + 22);
+	tx.fillStyle = "#ff8a1f"; tx.beginPath(); tx.moveTo(px - 6, 0); tx.lineTo(px + 6, 0); tx.lineTo(px, 9); tx.fill();
+}
+const probe = document.createElement("i");
+probe.style.display = "none";
+document.body.appendChild(probe);
+function css(v) { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; }
+function rr(x, y, w, h, r) { tx.beginPath(); tx.moveTo(x + r, y); tx.arcTo(x + w, y, x + w, y + h, r); tx.arcTo(x + w, y + h, x, y + h, r); tx.arcTo(x, y + h, x, y, r); tx.arcTo(x, y, x + w, y, r); tx.closePath(); }
+
+function topbar() {
+	$("tick").innerHTML = `${playing ? cur.toFixed(1) : tickNow()} <small>/ ${D.length} t · ${(D.length / 60).toFixed(2)} s</small>`;
+	$("bPlay").textContent = playing ? "❚❚" : "▶";
+	$("bLoop").classList.toggle("on", D.loop);
+	const act = (holdMode ? `<span style="background:#f08a24;color:#111">GRIP: moving the base moves every key at once. Click the timeline or Grip to leave</span>` : "") + D.events.filter(e => cur >= e.t && cur < e.t + e.len).map(e => `<span>${esc(e.name)}</span>`).join("");
+	$("badge").innerHTML = act;
+	for (const [id, on] of [["tGame", game], ["mMove", mode === "move"], ["mPivot", mode === "pivot"], ["tUni", uni], ["tSnap", snap], ["tOnion", onion], ["tHold", holdMode]]) $(id).classList.toggle("on", on);
+}
+let lastT = 0;
+function frame(now) {
+	drawQueued = false;
+	if (playing && game) {
+		const dt = Math.min(.1, (now - (lastT || now)) / 1000);
+		lastT = now;
+		gm.t += dt * 60 * speed * (TOOL.rate || 1);
+		gm.dist = (gm.dist || 0) + dt * 60 * speed * (TOOL.rate || 1);
+		const iv = gameInterval();
+		if (gm.t >= iv) { gm.t -= iv; gm.f = Math.floor(Math.random() * mzImgs.length); gm.v = TOOL.group ? Math.floor(PJ.cur / TOOL.group) * TOOL.group + Math.floor(Math.random() * TOOL.group) : TOOL.cycle ? (gm.v + 1) % PJ.list.length : TOOL.stayVariant ? PJ.cur : TOOL.variants ? Math.floor(Math.random() * PJ.list.length) : PJ.cur; gm.mirror = TOOL.alternate ? !gm.mirror : TOOL.mirrorRandom && Math.random() < .5; gm.fv = Math.floor(Math.random() * 3); gm.sp = .55 + Math.pow(Math.random(), 1.6) * 1.15; }
+		cur = gm.v === PJ.cur ? Math.min(Math.max(0, gm.t - STILL), D.length) : cur;
+		req();
+	} else if (playing) {
+		const dt = Math.min(.1, (now - (lastT || now)) / 1000);
+		lastT = now;
+		cur += dt * 60 * speed * (TOOL.rate || 1);
+		if (cur >= D.length) { if (D.loop) cur %= Math.max(1, D.length); else { cur = D.length; playing = false; panel(); } }
+		const w = tc.width / dpr; if (tX(cur) > w - 20) { tl.fit = false; tl.sx += tX(cur) - (w - 60); }
+		req();
+	} else lastT = 0;
+	drawStage(); drawTime(); topbar();
+}
+function setTick(t, rebuild = true) { cur = Math.max(0, Math.min(D.length, t)); if (rebuild) panel(); req(); }
+function play() { if (holdMode) holdMode = false; if (playing) { playing = false; cur = tickNow(); panel(); } else { if (cur >= D.length || game) cur = 0; gm = { t: 0, v: PJ.cur, mirror: false }; playing = true; } req(); }
+
+const ptrs = new Map();
+let drag = null, pinch = null;
+sc.addEventListener("pointerdown", e => {
+	sc.setPointerCapture(e.pointerId);
+	const r = sc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+	ptrs.set(e.pointerId, [x, y]);
+	if (ptrs.size === 2) {
+		if (drag && drag.snapped) { undoS.pop(); D = normalize(JSON.parse(drag.before)); }
+		drag = null;
+		const [a, b] = [...ptrs.values()];
+		pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], z: view.z, px: view.px, py: view.py };
+		return;
+	}
+	if (playing || !D.pivot || game) { drag = { type: "pan", x, y, px: view.px, py: view.py }; return; }
+	const p = pz(poseAt(tickNow())), [Ox, Oy] = origin();
+	const near = s => Math.hypot(s[0] - x, s[1] - y) <= HR + 3;
+	const pv = [Ox + p.x * view.z, Oy + p.y * view.z];
+	let d = null;
+	if (mode === "pivot") {
+		d = { type: "pivot" };
+	} else {
+		const hs = handles(p);
+		const h = hs.find(o => near(o.s));
+		if (!h && TOOL.muzzle && near(toS(muzzle()[0], muzzle()[1], p))) d = { type: "muzzle" };
+		else if (h) d = h.type === "rot" ? { type: "rot", a0: Math.atan2(y - pv[1], x - pv[0]) } : { type: "scale", ax: uni && h.ax === "xy" ? "u" : h.ax, q0: rel(x, y, p) };
+		else if (AIM) d = { type: "move", raw: poseAt(tickNow()) };
+		else if (RIG) d = { type: "arm", a: Math.atan2(y - (Oy - 2 * view.z), x - (Ox - 4 * view.z)), sum: 0, only: e.altKey };
+		else { const [lx, ly] = toL(x, y, p); if (lx >= 0 && ly >= 0 && lx <= fw() && ly <= fh()) d = { type: "move" }; }
+	}
+	if (!d) { drag = { type: "pan", x, y, px: view.px, py: view.py }; return; }
+	drag = Object.assign(d, { x, y, p0: { ...p }, before: JSON.stringify(D), snapped: false, piv0: D.pivot.slice() });
+});
+sc.addEventListener("pointermove", e => {
+	if (!ptrs.has(e.pointerId)) return;
+	const r = sc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+	ptrs.set(e.pointerId, [x, y]);
+	if (pinch && ptrs.size === 2) {
+		const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+		const z = Math.max(1, Math.min(64, pinch.z * d / Math.max(1, pinch.d)));
+		const cx = W() / 2, cy = H() / 2;
+		const wx = (pinch.m[0] - cx - pinch.px) / pinch.z, wy = (pinch.m[1] - cy - pinch.py) / pinch.z;
+		view.z = z; view.px = m[0] - cx - wx * z; view.py = m[1] - cy - wy * z; view.fit = false;
+		req(); return;
+	}
+	if (!drag) return;
+	if (drag.type === "pan") { view.px = drag.px + x - drag.x; view.py = drag.py + y - drag.y; view.fit = false; req(); return; }
+	if (!drag.snapped) { if (Math.hypot(x - drag.x, y - drag.y) < 2) return; undoS.push(drag.before); redoS.length = 0; drag.snapped = true; }
+	const p0 = drag.p0;
+	if (drag.type === "muzzle") {
+		const l = toL(x, y, p0);
+		D.muzzle = [r1(l[0], snap ? 1 : .5), r1(l[1], snap ? 1 : .5)];
+		changed(false); return;
+	}
+	if (drag.type === "pivot") {
+		const before = toS(0, 0, p0);
+		const l = toL(x, y, { ...p0, x: p0.x, y: p0.y }), [Ox, Oy] = origin();
+		const lw = toL(drag.x, drag.y, p0);
+		let nx = drag.piv0[0] + (l[0] - lw[0]), ny = drag.piv0[1] + (l[1] - lw[1]);
+		nx = r1(nx, snap ? 1 : .5); ny = r1(ny, snap ? 1 : .5);
+		D.pivot = [nx, ny];
+		const after = toS(0, 0, p0);
+		view.px += before[0] - after[0]; view.py += before[1] - after[1]; view.fit = false;
+		drag.x = x; drag.y = y; drag.piv0 = D.pivot.slice(); drag.p0 = { ...p0 };
+		changed(false); return;
+	}
+	if (AIM && holdMode && (drag.type === "move" || drag.type === "rot")) {
+		const h = (drag.h0 = drag.h0 || holdOf().slice()).slice();
+		if (drag.type === "move") { const [dx, dy] = unAim((x - drag.x) / view.z, (y - drag.y) / view.z); h[0] = r1(drag.h0[0] + dx, snap ? 1 : .1); h[1] = r1(drag.h0[1] + dy, snap ? 1 : .1); }
+		else {
+			const [Ox, Oy] = origin(), a = Math.atan2(y - (Oy + p0.y * view.z), x - (Ox + p0.x * view.z));
+			let da = (a - drag.a0) * 180 / Math.PI; da = ((da + 180) % 360 + 360) % 360 - 180;
+			drag.a0 = a; drag.sum = (drag.sum || 0) + da; h[2] = r1(drag.h0[2] + drag.sum, snap ? 15 : .5);
+		}
+		setHold(h); changed(false); return;
+	}
+	const k = ensureKey();
+	if (drag.type === "arm") {
+		const [Ox, Oy] = origin(), a = Math.atan2(y - (Oy - 2 * view.z), x - (Ox - 4 * view.z));
+		let da = (a - drag.a) * 180 / Math.PI;
+		da = ((da + 180) % 360 + 360) % 360 - 180;
+		drag.a = a; drag.sum += da;
+		const na = r1(p0.arm + drag.sum, snap ? 15 : .5);
+		k.arm = na;
+		if (!drag.only) k.rot = r1(p0.rot + (na - p0.arm), .5);
+	} else if (drag.type === "move") {
+		const b0 = drag.raw || p0, [dx, dy] = AIM ? unAim((x - drag.x) / view.z, (y - drag.y) / view.z) : [(x - drag.x) / view.z, (y - drag.y) / view.z];
+		k.x = r1(b0.x + dx, snap ? 1 : .1);
+		k.y = r1(b0.y + dy, snap ? 1 : .1);
+	} else if (drag.type === "rot") {
+		const [Ox, Oy] = origin(), a = Math.atan2(y - (Oy + p0.y * view.z), x - (Ox + p0.x * view.z));
+		let da = (a - drag.a0) * 180 / Math.PI;
+		da = ((da + 180) % 360 + 360) % 360 - 180;
+		drag.a0 = a; drag.sum = (drag.sum || 0) + da;
+		k.rot = r1(p0.rot + drag.sum, snap ? 15 : .5);
+	} else if (drag.type === "scale") {
+		const q = rel(x, y, p0), q0 = drag.q0, st = snap ? .05 : .01;
+		if (drag.ax === "u") { const f = (q[0] * q0[0] + q[1] * q0[1]) / Math.max(1e-6, q0[0] * q0[0] + q0[1] * q0[1]); k.sx = r1(p0.sx * f, st); k.sy = r1(p0.sy * f, st); }
+		else {
+			if (drag.ax !== "y" && Math.abs(q0[0]) > .5) k.sx = r1(p0.sx * q[0] / q0[0], st);
+			if (drag.ax !== "x" && Math.abs(q0[1]) > .5) k.sy = r1(p0.sy * q[1] / q0[1], st);
+		}
+	}
+	changed(false);
+});
+function endPtr(e) {
+	ptrs.delete(e.pointerId);
+	if (ptrs.size < 2) pinch = null;
+	if (ptrs.size === 0) { if (drag && drag.snapped) { save(); panel(); } drag = null; }
+}
+sc.addEventListener("pointerup", endPtr);
+sc.addEventListener("pointercancel", endPtr);
+sc.addEventListener("wheel", e => {
+	e.preventDefault();
+	const r = sc.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, cx = W() / 2, cy = H() / 2;
+	const wx = (mx - cx - view.px) / view.z, wy = (my - cy - view.py) / view.z;
+	view.z = Math.max(1, Math.min(64, view.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+	view.px = mx - cx - wx * view.z; view.py = my - cy - wy * view.z; view.fit = false; req();
+}, { passive: false });
+
+let td = null;
+const tptrs = new Map();
+tc.addEventListener("pointerdown", e => {
+	if (holdMode) { holdMode = false; panel(); req(); }
+	tc.setPointerCapture(e.pointerId);
+	const r = tc.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+	tptrs.set(e.pointerId, x);
+	if (e.button === 1 || e.button === 2 || (e.button === 0 && e.shiftKey)) { e.preventDefault(); td = { type: "scroll", x, sx: tl.sx }; tc.setPointerCapture(e.pointerId); return; }
+	if (tptrs.size === 2) { td = { type: "scroll", x: [...tptrs.values()].reduce((a, b) => a + b) / 2, sx: tl.sx }; return; }
+	if (playing) play();
+	const kr = (coarse ? 9 : 7) + 4;
+	if (y > TL.ruler && y < TL.keys) {
+		const k = [...D.keys].reverse().find(k => Math.abs(tX(k.t) - x) <= kr);
+		if (k) { td = { type: "key", k, before: JSON.stringify(D), snapped: false, x }; setTick(k.t); return; }
+	}
+	if (y >= TL.keys) {
+		const i = D.events.findIndex(ev => x >= tX(ev.t) - 4 && x <= tX(ev.t + ev.len) + 4);
+		if (i >= 0) {
+			const ev = D.events[i], edge = x > tX(ev.t + ev.len) - (coarse ? 16 : 10);
+			selEv = i; tab = "ev"; tabs();
+			td = { type: edge ? "evLen" : "evMove", ev, before: JSON.stringify(D), snapped: false, x, t0: ev.t, l0: ev.len };
+			panel(); req(); return;
+		}
+	}
+	td = { type: "scrub" };
+	setTick(Math.round(xT(x)));
+});
+tc.addEventListener("pointermove", e => {
+	if (!tptrs.has(e.pointerId) || !td) return;
+	const r = tc.getBoundingClientRect(), x = e.clientX - r.left;
+	tptrs.set(e.pointerId, x);
+	if (td.type === "scroll") { const m = [...tptrs.values()].reduce((a, b) => a + b) / tptrs.size; tl.fit = false; tl.sx = Math.max(0, td.sx - (m - td.x)); req(); return; }
+	if (td.type === "scrub") { setTick(Math.round(xT(x)), false); return; }
+	const t = Math.max(0, Math.min(D.length, Math.round(xT(x))));
+	const ensureSnap = () => { if (!td.snapped) { undoS.push(td.before); redoS.length = 0; td.snapped = true; } };
+	if (td.type === "key") {
+		if (t !== td.k.t && !keyAt(t)) { ensureSnap(); td.k.t = t; sortKeys(D); cur = t; changed(false); }
+	} else if (td.type === "evMove") {
+		const nt = Math.max(0, Math.min(D.length - 1, td.t0 + Math.round((x - td.x) / tl.tw)));
+		if (nt !== td.ev.t) { ensureSnap(); td.ev.t = nt; changed(false); }
+	} else if (td.type === "evLen") {
+		const nl = Math.max(1, td.l0 + Math.round((x - td.x) / tl.tw));
+		if (nl !== td.ev.len) { ensureSnap(); td.ev.len = nl; changed(false); }
+	}
+});
+function tEnd(e) { tptrs.delete(e.pointerId); if (!tptrs.size) { if (td && td.type !== "scroll") { save(); panel(); } td = null; } }
+tc.addEventListener("pointerup", tEnd);
+tc.addEventListener("contextmenu", e => e.preventDefault());
+tc.addEventListener("auxclick", e => e.preventDefault());
+tc.addEventListener("pointercancel", tEnd);
+tc.addEventListener("wheel", e => {
+	e.preventDefault();
+	if (e.ctrlKey || e.altKey) { const r = tc.getBoundingClientRect(), mx = e.clientX - r.left, t = xT(mx); tl.fit = false; tl.tw = Math.max(4, Math.min(80, tl.tw * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); tl.sx = Math.max(0, PADL + t * tl.tw - mx); }
+	else { tl.fit = false; tl.sx = Math.max(0, tl.sx + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY)); }
+	req();
+}, { passive: false });
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = v => Math.round(v * 1000) / 1000;
+function numRow(label, path, v, step, extra = "") {
+	return `<div class="row"><label>${label}</label><div class="num"><button data-act="nudge" data-path="${path}" data-d="-${step}">−</button><input type="number" inputmode="decimal" step="any" data-path="${path}" value="${fmt(v)}" ${extra}><button data-act="nudge" data-path="${path}" data-d="${step}">+</button></div></div>`;
+}
+function panel() {
+	const P = $("pane");
+	const t = tickNow(), k = keyAt(t);
+	if (tab === "key") {
+		const p = k || poseAt(t), i = D.keys.indexOf(k);
+		P.innerHTML = `
+			<div class="head"><strong>${k ? `Key ${i + 1} of ${D.keys.length}` : "No key"}</strong><span class="pill">tick ${t}</span></div>
+			${k ? "" : `<p class="note">Values are blended between keys. Any change adds a key on this tick.</p>`}
+			${TOOL.props.map(pr => numRow(pr.l + (pr.u ? `, ${pr.u}` : ""), "k." + pr.k, p[pr.k], pr.step)).join("")}
+			<div class="row"><label>Easing</label><select data-path="k.ease">${EASES.map(([v, n]) => `<option value="${v}" ${p.ease === v ? "selected" : ""}>${n}</option>`).join("")}</select></div>
+			<p class="note">Easing is how values move from this key to the next one.</p>
+			<p class="note">Keys: K / Enter add a key, Delete removes it, Ctrl+C / X / V copy, cut, paste, Ctrl+D duplicates one tick later, ← → jump between keys, , . step a tick. Timeline: wheel scrolls, Ctrl+wheel zooms, drag with the middle or right button (or Shift) to pan.</p>
+			<div class="btns">${k ? `<button data-act="delKey" class="danger">Delete key</button>` : `<button data-act="addKey" class="pri">Add key</button>`}<button data-act="dupKey">Duplicate +1 tick</button></div>
+			<div class="btns"><button data-act="prevKey">← Key</button><button data-act="nextKey">Key →</button></div>
+			<div class="btns"><button data-act="copyPose">Copy pose</button><button data-act="pastePose" ${clip ? "" : "disabled"}>Paste pose</button><button data-act="resetPose">Reset</button></div>`;
+	} else if (tab === "ev") {
+		P.innerHTML = `
+			<p class="note">Events are marks on the timeline with a length: hit, sound, dust… The game reads which tick they start on and how long they last.</p>
+			<div class="btns"><button class="pri" data-act="addEv">+ Event on tick ${t}</button></div>
+			<datalist id="evNames">${TOOL.eventNames.map(n => `<option value="${n}">`).join("")}</datalist>
+			${D.events.map((e, i) => `<div class="card ${i === selEv ? "sel" : ""}">
+				<div class="row"><label>Name</label><input list="evNames" data-path="e.${i}.name" value="${esc(e.name)}"></div>
+				${numRow("Start, t", `e.${i}.t`, e.t, 1)}
+				${numRow("Length, t", `e.${i}.len`, e.len, 1)}
+				<div class="btns"><button data-act="goEv" data-i="${i}">Go to</button><button data-act="delEv" data-i="${i}" class="danger">Delete</button></div></div>`).join("") || `<p class="note">No events yet.</p>`}`;
+	} else if (tab === "anim") {
+		P.innerHTML = `
+			<h3>Animation</h3>
+			<div class="row"><label>Name</label><input data-path="a.name" value="${esc(D.name)}"></div>
+			${numRow("Length, t", "a.length", D.length, 1)}
+			<p class="note">${D.length} ticks = ${(D.length / 60).toFixed(2)} s (60 ticks per second).</p>
+			<div class="row"><label>Loop</label><input type="checkbox" data-path="a.loop" ${D.loop ? "checked" : ""}></div>
+			${AIM ? `<h3>Grip${TOOL.group ? " (shared by the category)" : ""}</h3>
+			${numRow("Forward / back, px", "h.0", holdOf()[0], 1)}
+			${numRow("Down / up, px", "h.1", holdOf()[1], 1)}
+			${numRow("Rotation, °", "h.2", holdOf()[2], 5)}
+			<p class="note">Where the handle sits relative to the shoulder when the weapon is just held. Recoil keys are offsets from the grip, all zero at rest. The Grip button on the canvas lets you move and rotate the grip with the mouse.</p>
+			<h3>Aim (preview only)</h3>
+			${numRow("Angle, °", "v.aim", aimDeg, 15)}
+			<p class="note">Negative aims up, positive aims down. Everything rotates around the shoulder, like in game.</p>` : ""}
+			${TOOL.flipOption ? `<div class="row"><label>Mirror blade</label><input type="checkbox" data-path="a.flip" ${D.flip ? "checked" : ""}></div>` : ""}
+			<h3>Pivot</h3>
+			${numRow("X, px", "pv.0", D.pivot ? D.pivot[0] : 0, 1)}
+			${numRow("Y, px", "pv.1", D.pivot ? D.pivot[1] : 0, 1)}
+			<div class="btns">${[["Center", .5, .5], ["Bottom", .5, 1], ["Top", .5, 0], ["Left", 0, .5], ["Right", 1, .5], ["Bottom left", 0, 1]].map(([n, ax, ay]) => `<button data-act="pivotPreset" data-ax="${ax}" data-ay="${ay}">${n}</button>`).join("")}</div>
+			<p class="note">The point that rotation and scale happen around. Drag it on the stage in Pivot mode.</p>
+			<h3>Sprite</h3>
+			<div class="row"><label>Sprite</label><select data-path="s.id">${SAMPLES.map(s => `<option value="${s.id}" ${D.sprite.id === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}<option value="custom" ${D.sprite.id === "custom" ? "selected" : ""}>Custom PNG${customSrc ? "" : "…"}</option></select></div>
+			<div class="btns"><button data-act="loadPng">Load a custom PNG</button></div>
+			${numRow("Frames", "s.frames", D.sprite.frames, 1)}
+			<p class="note">${TOOL.tileSheet ? "The block comes from the real tile sheet: its frame depends on its neighbours, like in game." : `Frames go top to bottom, like Terraria sprites. Frame size: ${fw()}×${fh()} px.`}</p>
+			<h3>Scene</h3>
+			${TOOL.repeat ? numRow("Repeat, t", "g.int", repInterval || TOOL.repeat, 1) + `<p class="note">How often to repeat in In game mode. A pickaxe hits about every ${TOOL.repeat} ticks.</p>` : ""}
+			<div class="row"><label>Background</label><select data-path="v.bg">${["Night", "Sky", "Light", "Underground"].map((n, i) => `<option value="${i}" ${bg === i ? "selected" : ""}>${n}</option>`).join("")}</select></div>`;
+	} else {
+		P.innerHTML = `
+			<h3>Export</h3>${TOOL.hint ? `<p class="note">${TOOL.hint}</p>` : ""}
+			<div class="btns"><button class="pri" data-act="copyJson">Copy JSON</button>${framed ? "" : `<button data-act="saveJson">Download .json</button>`}</div>
+			<p class="note">On a phone, Copy JSON is the easiest way to share it.${TOOL.variants ? " All variants are copied at once." : ""}</p>
+			<h3>Import</h3>
+			<textarea id="paste" placeholder="Paste animation JSON here"></textarea>
+			<div class="btns"><button data-act="pasteJson">Load from text</button><button data-act="openJson">Open file…</button></div>
+			<h3>Project</h3>
+			<div class="btns"><button data-act="new" class="danger">${TOOL.variants ? "Clear variant" : "New animation"}</button>${TOOL.preset ? `${TOOL.variants ? `<button data-act="presetOne" class="danger">Reset this variant</button>` : ""}<button data-act="preset" class="danger">Reset to mod defaults</button>` : ""}</div>
+			<p class="note">Your work is saved in this browser automatically.</p>
+			<details><summary>Controls</summary><ul>
+				<li>Drag the sprite to move it; corners and edges scale; the orange dot rotates.</li>
+				<li>Pivot mode: drag to move the pivot.</li>
+				<li>Drag empty space to pan; wheel or two fingers to zoom.</li>
+				<li>Timeline: tap to jump to a tick; drag a key to move it in time; drag an event, or its right edge to change its length; two fingers scroll; Ctrl+wheel zooms.</li>
+				<li>In game: real size, surroundings and repeats, with a random variant on each repeat. Editing is off in this mode.</li>
+				<li>Keys: Space plays, , and . step a tick, K adds a key, Del removes it, Ctrl+Z/Y.</li>
+			</ul></details>`;
+	}
+}
+function tabs() { for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.tab === tab); }
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.tab; tabs(); panel(); });
+
+function setPath(path, raw, fromNudge) {
+	const [g, a, b] = path.split(".");
+	if (g === "k") {
+		const pr = TOOL.props.find(p => p.k === a);
+		const k = ensureKey();
+		if (a === "ease") k.ease = raw; else { const v = parseFloat(raw); if (isNaN(v)) return; k[a] = clean(fromNudge ? k[a] + v : v, pr); }
+	} else if (g === "e") {
+		const ev = D.events[+a]; if (!ev) return;
+		if (b === "name") ev.name = raw.trim() || "hit";
+		else { const v = parseFloat(raw); if (isNaN(v)) return; ev[b] = Math.max(b === "len" ? 1 : 0, Math.round(fromNudge ? ev[b] + v : v)); }
+	} else if (g === "a") {
+		if (a === "name") D.name = raw;
+		else if (a === "loop") D.loop = raw;
+		else if (a === "flip") D.flip = raw;
+		else if (a === "length") { const v = parseFloat(raw); if (isNaN(v)) return; D.length = Math.max(1, Math.min(600, Math.round(fromNudge ? D.length + v : v))); if (cur > D.length) cur = D.length; }
+	} else if (g === "h") {
+		const v = parseFloat(raw); if (isNaN(v)) return; const h = holdOf().slice(); h[+a] = fromNudge ? h[+a] + v : v; setHold(h);
+	} else if (g === "v") {
+		const v = parseFloat(raw); if (isNaN(v)) return; aimDeg = Math.max(-90, Math.min(90, Math.round(fromNudge ? aimDeg + v : v)));
+	} else if (g === "pv") {
+		const v = parseFloat(raw); if (isNaN(v) || !D.pivot) return;
+		D.pivot[+a] = fromNudge ? D.pivot[+a] + v : v;
+	} else if (g === "s") {
+		if (a === "id") { if (raw === "custom" && !customSrc) { $("fPng").click(); panel(); return; } D.sprite.id = raw; const s = SAMPLES.find(s => s.id === raw); if (s) D.sprite.frames = s.frames; setSprite(true); }
+		else if (a === "frames") { const v = parseFloat(raw); if (isNaN(v)) return; D.sprite.frames = Math.max(1, Math.round(fromNudge ? D.sprite.frames + v : v)); D.pivot = [Math.min(D.pivot[0], fw()), Math.min(D.pivot[1], fh())]; }
+	} else if (g === "v") { bg = +raw; }
+	else if (g === "g") { const v = parseFloat(raw); if (!isNaN(v)) repInterval = Math.max(1, Math.round(fromNudge ? (repInterval || TOOL.repeat) + v : v)); }
+}
+const pane = $("pane");
+let typing = null;
+pane.addEventListener("focusin", e => { if (e.target.dataset.path) { typing = e.target; snapshot(); } });
+pane.addEventListener("input", e => {
+	const el = e.target, path = el.dataset.path; if (!path || el.type === "checkbox" || el.tagName === "SELECT") return;
+	const existed = path.startsWith("k.") ? !!keyAt(tickNow()) : true;
+	setPath(path, el.value, false);
+	changed(!existed);
+});
+pane.addEventListener("change", e => {
+	const el = e.target, path = el.dataset.path; if (!path) return;
+	if (el.type === "checkbox" || el.tagName === "SELECT") { snapshot(); setPath(path, el.type === "checkbox" ? el.checked : el.value, false); }
+	changed();
+});
+pane.addEventListener("click", e => {
+	const b = e.target.closest("button"); if (b) runAct(b.dataset.act, b);
+});
+function runAct(act, b = { dataset: {} }) {
+	const t = tickNow();
+	if (act === "nudge") { snapshot(); setPath(b.dataset.path, b.dataset.d, true); changed(); return; }
+	if (act === "addKey") { snapshot(); ensureKey(); changed(); }
+	if (act === "delKey") delKey();
+	if (act === "dupKey") { const src = { ...poseAt(t), ease: (keyAt(t) || {}).ease || "outCubic" }; let nt = t + 1; while (keyAt(nt) && nt <= D.length) nt++; if (nt > D.length) return toast("No room after this tick"); snapshot(); D.keys.push({ ...src, t: nt }); sortKeys(D); cur = nt; changed(); }
+	if (act === "prevKey") jumpKey(-1);
+	if (act === "nextKey") jumpKey(1);
+	if (act === "copyPose") { clip = poseAt(t); toast("Pose copied"); panel(); }
+	if (act === "pastePose" && clip) { snapshot(); const k = ensureKey(); for (const p of TOOL.props) k[p.k] = clip[p.k]; changed(); }
+	if (act === "resetPose") { snapshot(); const k = ensureKey(); Object.assign(k, defPose()); changed(); }
+	if (act === "addEv") { snapshot(); D.events.push({ name: TOOL.eventNames[0] || "event", t: Math.min(t, D.length - 1), len: 4 }); selEv = D.events.length - 1; changed(); }
+	if (act === "delEv") { snapshot(); D.events.splice(+b.dataset.i, 1); selEv = -1; changed(); }
+	if (act === "goEv") { selEv = +b.dataset.i; setTick(D.events[selEv].t); }
+	if (act === "pivotPreset") { snapshot(); D.pivot = [r1(fw() * b.dataset.ax, .5), r1(fh() * b.dataset.ay, .5)]; changed(); }
+	if (act === "loadPng") $("fPng").click();
+	if (act === "copyJson") copyJson();
+	if (act === "saveJson") saveJson();
+	if (act === "openJson") $("fJson").click();
+	if (act === "pasteJson") importText($("paste").value);
+	if (act === "presetOne") { if (!(TOOL.preset && TOOL.preset[PJ.cur])) return; snapshot(); D = PJ.list[PJ.cur] = fromExport(TOOL.preset[PJ.cur]); cur = 0; setSprite(false); changed(); return; }
+	if (act === "preset") ask("Reset every variant to the mod defaults? Your changes will be lost.", () => { PJ = { cur: PJ.cur, list: presetList() }; D = PJ.list[PJ.cur]; undoS = []; redoS = []; cur = 0; setSprite(false); changed(); });
+	if (act === "new") ask("Start a new animation? The current one will be lost (undo still works).", () => { snapshot(); D = normalize(null); cur = 0; selEv = -1; setSprite(true); changed(); });
+}
+let keyClip = null;
+function copyKey() { const k = keyAt(tickNow()) || poseAt(tickNow()); keyClip = JSON.parse(JSON.stringify(k)); toast("Key copied"); return true; }
+function pasteKey() { if (!keyClip) return toast("Clipboard is empty"); snapshot(); const k = ensureKey(); for (const p of TOOL.props) k[p.k] = keyClip[p.k]; if (keyClip.ease) k.ease = keyClip.ease; changed(); toast("Key pasted"); }
+function delKey() { const k = keyAt(tickNow()); if (!k) return; if (D.keys.length < 2) return toast("At least one key is needed"); snapshot(); D.keys.splice(D.keys.indexOf(k), 1); changed(); }
+function jumpKey(dir) { const t = tickNow(); const k = dir < 0 ? [...D.keys].reverse().find(k => k.t < t) : D.keys.find(k => k.t > t); if (k) setTick(k.t); }
+
+function frameSize() {
+	const sm = SAMPLES.find(s => s.id === D.sprite.id);
+	if (!TOOL.tileSheet && sm && sm.w) return { w: sm.w, h: sm.h, count: D.sprite.frames };
+	return { w: fw(), h: fh(), count: D.sprite.frames };
+}
+function exportObj(d = D) {
+	const keep = D; D = d;
+	const keys = D.keys.map(k => { const o = { t: k.t }; for (const p of TOOL.props) o[p.k] = fmt(k[p.k]); o.ease = k.ease; return o; });
+	const out = { format: "juicy-anim", version: 1, tool: TOOL.id, name: D.name, length: D.length, loop: D.loop, sprite: D.sprite.id, frame: frameSize(), pivot: D.pivot, keys, events: D.events.map(e => ({ name: e.name, t: e.t, len: e.len })) };
+	if (TOOL.muzzle) out.muzzle = muzzle();
+	if (TOOL.flipOption) out.flip = !!D.flip;
+	if (AIM) out.hold = holdOf().slice();
+	D = keep;
+	return out;
+}
+const exportText = () => { PJ.list[PJ.cur] = D; return JSON.stringify(TOOL.variants ? { format: "juicy-anim-set", version: 1, tool: TOOL.id, variants: PJ.list.map(d => exportObj(d)) } : exportObj(), null, 1); };
+async function copyJson() {
+	const s = exportText();
+	try { await navigator.clipboard.writeText(s); toast("JSON copied"); }
+	catch (e) { tab = "file"; tabs(); panel(); $("paste").value = s; $("paste").select(); toast("Copy was blocked: the text is selected in the import box"); }
+}
+function saveJson() {
+	try {
+		const a = document.createElement("a");
+		a.href = URL.createObjectURL(new Blob([exportText()], { type: "application/json" }));
+		a.download = (TOOL.variants ? TOOL.id : D.name || "animation").replace(/[^\wа-яё-]+/gi, "_") + ".json";
+		document.body.appendChild(a); a.click(); a.remove();
+		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+		toast("File saved (if the browser allowed it)");
+	} catch (e) { toast("Download is unavailable, use Copy JSON"); }
+}
+function importText(s) {
+	try {
+		const o = JSON.parse(s);
+		if (o && Array.isArray(o.variants)) {
+			o.variants.slice(0, vcount()).forEach((v, i) => PJ.list[i] = fromExport(v));
+			undoS = []; redoS = []; D = PJ.list[PJ.cur];
+		} else {
+			if (!o || !Array.isArray(o.keys)) throw 0;
+			snapshot();
+			D = fromExport(o);
+		}
+		cur = 0; selEv = -1; setSprite(false); changed(); toast("Animation loaded");
+	} catch (e) { toast("This doesn't look like animation JSON"); }
+}
+$("fJson").onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(importText); e.target.value = ""; };
+$("fPng").onchange = e => {
+	const f = e.target.files[0]; if (!f) return;
+	const r = new FileReader();
+	r.onload = () => { snapshot(); customSrc = r.result; D.sprite = { id: "custom", frames: 1 }; setSprite(true); };
+	r.readAsDataURL(f); e.target.value = "";
+};
+
+function ask(text, yes) { $("mText").textContent = text; $("modal").classList.add("show"); $("mYes").onclick = () => { $("modal").classList.remove("show"); yes(); }; }
+$("mNo").onclick = () => $("modal").classList.remove("show");
+let tt;
+function toast(s) { const t = $("toast"); t.textContent = s; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); }
+
+$("bPlay").onclick = play;
+$("bStart").onclick = () => { playing = false; setTick(0); };
+$("bPrev").onclick = () => { playing = false; setTick(tickNow() - 1); };
+$("bNext").onclick = () => { playing = false; setTick(tickNow() + 1); };
+$("bLoop").onclick = () => { snapshot(); D.loop = !D.loop; changed(); };
+$("speed").onchange = e => speed = +e.target.value;
+$("bUndo").onclick = undo; $("bRedo").onclick = redo;
+$("mMove").onclick = () => { mode = "move"; req(); };
+$("mPivot").onclick = () => { mode = "pivot"; req(); };
+$("tUni").onclick = () => { uni = !uni; save(); req(); };
+$("tSnap").onclick = () => { snap = !snap; save(); req(); };
+$("tOnion").onclick = () => { onion = !onion; save(); req(); };
+if (AIM) $("tHold").style.display = "";
+$("tHold").onclick = () => { holdMode = !holdMode; panel(); req(); };
+$("tGame").onclick = toggleGame;
+$("zIn").onclick = () => { view.z = Math.min(64, view.z + (game ? .5 : 1)); view.fit = false; req(); };
+$("zOut").onclick = () => { view.z = Math.max(game ? .5 : 1, view.z - (game ? .5 : 1)); view.fit = false; req(); };
+$("zFit").onclick = () => { if (game) { view = { z: coarse ? 1.5 : 1, px: 0, py: 0, fit: false }; } else { fitView(); tl.fit = true; } req(); };
+document.addEventListener("keydown", e => {
+	if (e.target.matches("input,textarea,select")) return;
+	const k = e.key.toLowerCase();
+	if ((e.ctrlKey || e.metaKey) && k === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+	if ((e.ctrlKey || e.metaKey) && k === "y") { e.preventDefault(); redo(); return; }
+	if (k === " ") { e.preventDefault(); play(); }
+	else if (k === "," || k === "б") setTick(tickNow() - 1);
+	else if (k === "." || k === "ю") setTick(tickNow() + 1);
+	else if ((e.ctrlKey || e.metaKey) && (k === "c" || k === "с")) { e.preventDefault(); copyKey(); }
+	else if ((e.ctrlKey || e.metaKey) && (k === "x" || k === "ч")) { e.preventDefault(); if (copyKey()) delKey(); }
+	else if ((e.ctrlKey || e.metaKey) && (k === "v" || k === "м")) { e.preventDefault(); pasteKey(); }
+	else if ((e.ctrlKey || e.metaKey) && (k === "d" || k === "в")) { e.preventDefault(); runAct("dupKey"); }
+	else if (k === "k" || k === "л" || k === "insert" || k === "enter") { snapshot(); ensureKey(); changed(); }
+	else if (k === "delete" || k === "backspace") delKey();
+	else if (k === "arrowleft" || k === "arrowright") { const t = tickNow(), ks = D.keys.map(q => q.t); const n = k === "arrowleft" ? [...ks].reverse().find(q => q < t) : ks.find(q => q > t); if (n !== undefined) { e.preventDefault(); setTick(n); } }
+});
+
+if (TOOL.title) $("toolName").textContent = "· " + TOOL.title;
+if (TOOL.variants) { const v = $("variant"); v.style.display = ""; v.innerHTML = TOOL.variants.map((n, i) => `<option value="${i}">${esc(n)}</option>`).join(""); v.onchange = () => pickVariant(+v.value); }
+load();
+if (TOOL.variants) $("variant").value = PJ.cur;
+setSprite(false);
+panel(); tabs(); resize();
+}
+</script>
+</body>
+</html>

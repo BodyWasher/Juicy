@@ -1,0 +1,129 @@
+{
+ "format": "juicy-anim-set",
+ "version": 1,
+ "tool": "pickaxe",
+ "variants": [
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "pickaxe",
+   "name": "mine_1",
+   "length": 10,
+   "loop": false,
+   "sprite": "Item_1",
+   "frame": {
+    "w": 32,
+    "h": 32,
+    "count": 1
+   },
+   "pivot": [
+    5,
+    27
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": -55,
+     "arm": -190,
+     "stretch": 0,
+     "ease": "outQuad"
+    },
+    {
+     "t": 2,
+     "rot": -75,
+     "arm": -205,
+     "stretch": 1,
+     "ease": "inCubic"
+    },
+    {
+     "t": 5,
+     "rot": 95,
+     "arm": -40,
+     "stretch": 0,
+     "ease": "outCubic"
+    },
+    {
+     "t": 10,
+     "rot": 105,
+     "arm": -30,
+     "stretch": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": [
+    {
+     "name": "trail",
+     "t": 1,
+     "len": 4
+    },
+    {
+     "name": "hit",
+     "t": 2,
+     "len": 3
+    }
+   ],
+   "flip": false
+  },
+  {
+   "format": "juicy-anim",
+   "version": 1,
+   "tool": "pickaxe",
+   "name": "mine_2",
+   "length": 18,
+   "loop": false,
+   "sprite": "Item_1",
+   "frame": {
+    "w": 32,
+    "h": 32,
+    "count": 1
+   },
+   "pivot": [
+    5,
+    27
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "rot": -40,
+     "arm": -170,
+     "stretch": 0,
+     "ease": "outQuad"
+    },
+    {
+     "t": 2,
+     "rot": -60,
+     "arm": -185,
+     "stretch": 1,
+     "ease": "inCubic"
+    },
+    {
+     "t": 5,
+     "rot": 80,
+     "arm": -55,
+     "stretch": 0,
+     "ease": "outCubic"
+    },
+    {
+     "t": 10,
+     "rot": 90,
+     "arm": -45,
+     "stretch": 0,
+     "ease": "linear"
+    }
+   ],
+   "events": [
+    {
+     "name": "trail",
+     "t": 1,
+     "len": 5
+    },
+    {
+     "name": "hit",
+     "t": 2,
+     "len": 3
+    }
+   ],
+   "flip": false
+  }
+ ]
+}

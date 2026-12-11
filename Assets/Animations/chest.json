@@ -1,0 +1,11 @@
+{"format":"juicy-anim-set","version":1,"tool":"chest","variants":[
+{"format":"juicy-anim","version":1,"tool":"chest","name":"chest_open","length":10,"loop":false,"pivot":[16,32],"keys":[
+{"t":0,"x":0,"y":0,"rot":0,"sx":1.06,"sy":0.9,"alpha":1,"flash":0,"frame":0,"ease":"linear"},
+{"t":2,"x":0,"y":0,"rot":0,"sx":1,"sy":1.03,"alpha":1,"flash":0,"frame":1,"ease":"linear"},
+{"t":4,"x":0,"y":0,"rot":0,"sx":0.95,"sy":1.11,"alpha":1,"flash":0,"frame":2,"ease":"outBack"},
+{"t":10,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"frame":2,"ease":"linear"}],"events":[]},
+{"format":"juicy-anim","version":1,"tool":"chest","name":"chest_close","length":11,"loop":false,"pivot":[16,32],"keys":[
+{"t":0,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"frame":2,"ease":"linear"},
+{"t":3,"x":0,"y":0,"rot":0,"sx":1,"sy":1.26,"alpha":1,"flash":0,"frame":1,"ease":"linear"},
+{"t":5,"x":0,"y":0,"rot":0,"sx":1.1,"sy":0.85,"alpha":1,"flash":0,"frame":0,"ease":"outBack"},
+{"t":11,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"frame":0,"ease":"linear"}],"events":[]}]}

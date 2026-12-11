@@ -1,0 +1,30 @@
+{
+ "format": "juicy-anim-set",
+ "version": 1,
+ "tool": "dash",
+ "variants": [
+  {"format": "juicy-anim", "version": 1, "tool": "dash", "name": "dash_start", "length": 9, "loop": false, "sprite": "player_run", "frame": {"w": 40, "h": 56, "count": 13}, "pivot": [20, 54],
+   "keys": [
+    {"t": 0, "x": 3.8, "y": -0.7, "rot": 8, "sx": 0.86, "sy": 1.02, "arm": 0, "ease": "outQuad"},
+    {"t": 3, "x": -1.7, "y": 0, "rot": -7, "sx": 1.12, "sy": 0.92, "arm": 0, "ease": "outBack"},
+    {"t": 9, "x": 0, "y": 0, "rot": 0, "sx": 1, "sy": 1, "arm": 0, "ease": "inOutSine"}
+   ],
+   "events": [{"name": "trail", "t": 0, "len": 9}]},
+  {"format": "juicy-anim", "version": 1, "tool": "dash", "name": "dash_run", "length": 20, "loop": false, "sprite": "player_run", "frame": {"w": 40, "h": 56, "count": 13}, "pivot": [20, 54],
+   "keys": [
+    {"t": 0, "x": 0, "y": 0, "rot": 10, "sx": 1.12, "sy": 0.92, "arm": 0, "ease": "inOutSine"},
+    {"t": 5, "x": 0.2, "y": -0.6, "rot": 7.5, "sx": 1.085, "sy": 0.88, "arm": 0, "ease": "inOutSine"},
+    {"t": 10, "x": 0, "y": 0, "rot": 5, "sx": 1.05, "sy": 0.97, "arm": 0, "ease": "inOutSine"},
+    {"t": 20, "x": 0, "y": 0, "rot": 0, "sx": 1, "sy": 1, "arm": 0, "ease": "linear"}
+   ],
+   "events": [{"name": "trail", "t": 0, "len": 12}]},
+  {"format": "juicy-anim", "version": 1, "tool": "dash", "name": "dash_stop", "length": 12, "loop": false, "sprite": "player_run", "frame": {"w": 40, "h": 56, "count": 13}, "pivot": [20, 54],
+   "keys": [
+    {"t": 0, "x": 2, "y": 0, "rot": -7, "sx": 0.9, "sy": 1.06, "arm": 0, "ease": "outQuad"},
+    {"t": 4, "x": 0, "y": 0, "rot": 3, "sx": 1.06, "sy": 0.96, "arm": 0, "ease": "inOutSine"},
+    {"t": 8, "x": 0, "y": 0, "rot": -1, "sx": 0.99, "sy": 1.01, "arm": 0, "ease": "inOutSine"},
+    {"t": 12, "x": 0, "y": 0, "rot": 0, "sx": 1, "sy": 1, "arm": 0, "ease": "linear"}
+   ],
+   "events": []}
+ ]
+}

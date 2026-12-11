@@ -1,0 +1,51 @@
+{
+ "format": "juicy-anim",
+ "version": 1,
+ "tool": "idle",
+ "name": "idle_breath",
+ "length": 150,
+ "loop": true,
+ "sprite": "player_stand",
+ "frame": {
+  "w": 40,
+  "h": 56,
+  "count": 1
+ },
+ "pivot": [
+  20,
+  54
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "sx": 1,
+   "sy": 1,
+   "arm": 0,
+   "ease": "inOutQuad"
+  },
+  {
+   "t": 75,
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "sx": 0.995,
+   "sy": 1.015,
+   "arm": 13,
+   "ease": "inOutQuad"
+  },
+  {
+   "t": 150,
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "sx": 1,
+   "sy": 1,
+   "arm": 0,
+   "ease": "inOutQuad"
+  }
+ ],
+ "events": []
+}

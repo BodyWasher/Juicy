@@ -1,0 +1,4 @@
+{"format":"juicy-anim-set","version":1,"tool":"bow","variants":[
+{"format":"juicy-anim","version":1,"tool":"bow","name":"bow_1","length":14,"loop":false,"sprite":"Item_39","frame":{"w":16,"h":32,"count":1},"pivot":[6,16],"keys":[{"t":0,"x":2.0,"y":0.0,"rot":0.0,"ease":"outQuad"},{"t":3,"x":-1.0,"y":0.0,"rot":0.0,"ease":"outCubic"},{"t":14,"x":0.0,"y":0.0,"rot":0.0,"ease":"linear"}],"events":[],"hold":[10.0,0.0,0.0]},
+{"format":"juicy-anim","version":1,"tool":"bow","name":"bow_2","length":14,"loop":false,"sprite":"Item_39","frame":{"w":16,"h":32,"count":1},"pivot":[6,16],"keys":[{"t":0,"x":3.0,"y":0.0,"rot":-3.0,"ease":"outQuad"},{"t":4,"x":-1.0,"y":0.0,"rot":1.0,"ease":"outCubic"},{"t":14,"x":0.0,"y":0.0,"rot":0.0,"ease":"linear"}],"events":[],"hold":[10.0,0.0,0.0]}
+]}

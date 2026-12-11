@@ -1,0 +1,79 @@
+{
+ "format": "juicy-anim",
+ "version": 1,
+ "tool": "spear",
+ "name": "spear_thrust",
+ "length": 18,
+ "loop": false,
+ "sprite": "Projectile_49",
+ "frame": {
+  "w": 54,
+  "h": 54,
+  "count": 1
+ },
+ "pivot": [
+  40,
+  40
+ ],
+ "keys": [
+  {
+   "t": 0,
+   "x": -3.9,
+   "y": 7.7,
+   "rot": 0,
+   "ease": "outQuad"
+  },
+  {
+   "t": 3,
+   "x": -1.4,
+   "y": 5.2,
+   "rot": -4,
+   "ease": "inCubic"
+  },
+  {
+   "t": 7,
+   "x": 23.9,
+   "y": 2.3,
+   "rot": 0,
+   "ease": "outCubic"
+  },
+  {
+   "t": 11,
+   "x": 25.8,
+   "y": 2.3,
+   "rot": 0,
+   "ease": "inOutQuad"
+  },
+  {
+   "t": 14,
+   "x": 7.2,
+   "y": 4.8,
+   "rot": -2.5,
+   "ease": "inOutQuad"
+  },
+  {
+   "t": 18,
+   "x": -3.9,
+   "y": 7.7,
+   "rot": 0,
+   "ease": "outQuad"
+  }
+ ],
+ "events": [
+  {
+   "name": "trail",
+   "t": 4,
+   "len": 4
+  },
+  {
+   "name": "hit",
+   "t": 7,
+   "len": 2
+  }
+ ],
+ "hold": [
+  10,
+  0,
+  0
+ ]
+}

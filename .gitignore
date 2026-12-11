@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.tmod
+CLAUDE.md
+.claude/
+Private/
+.vscode/
+.idea/
+*.log

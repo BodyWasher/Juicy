@@ -1,0 +1,8 @@
+{"format":"juicy-anim-set","version":1,"tool":"stack_count","variants":[
+{"format":"juicy-anim","version":1,"tool":"stack_count","name":"stack_up","length":5,"loop":false,"pivot":[8,6],"keys":[
+{"t":0,"x":0,"y":0,"rot":0,"sx":1.65,"sy":1.65,"alpha":1,"flash":0.25,"ease":"outBack"},
+{"t":5,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"linear"}],"events":[]},
+{"format":"juicy-anim","version":1,"tool":"stack_count","name":"stack_down","length":5,"loop":false,"pivot":[8,6],"keys":[
+{"t":0,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"outBack"},
+{"t":2,"x":0,"y":0,"rot":0,"sx":0.8,"sy":1.6,"alpha":1,"flash":0.3,"ease":"outBack"},
+{"t":5,"x":0,"y":0,"rot":0,"sx":1,"sy":1,"alpha":1,"flash":0,"ease":"linear"}],"events":[]}]}
